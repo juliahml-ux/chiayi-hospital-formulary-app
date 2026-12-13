@@ -35,6 +35,7 @@
     btnSaveSource: document.getElementById("btnSaveSource"),
     btnReloadData: document.getElementById("btnReloadData"),
     btnQrCode: document.getElementById("btnQrCode"),
+    qrMiniBox: document.getElementById("qrMiniBox"),
     qrModal: document.getElementById("qrModal"),
     btnCloseQr: document.getElementById("btnCloseQr"),
     qrCodeBox: document.getElementById("qrCodeBox"),
@@ -436,26 +437,23 @@
     el.detailModal.classList.add("hidden");
   }
 
-  function renderQrCode(url) {
-    const box = el.qrCodeBox;
-    if (!box) return;
-    box.innerHTML = "";
+  function drawQrCanvas(container, url, size, quiet) {
+    if (!container) return false;
+    container.innerHTML = "";
     const text = String(url || "").trim();
     if (!text) {
-      box.innerHTML = '<span class="help-text">請輸入網址以產生 QR Code</span>';
-      return;
+      container.innerHTML = '<span class="help-text">請輸入網址以產生 QR Code</span>';
+      return false;
     }
     if (typeof window.qrcode !== "function") {
-      box.innerHTML = '<span class="help-text">QR Code 模組尚未載入</span>';
-      return;
+      container.innerHTML = '<span class="help-text">QR Code 模組尚未載入</span>';
+      return false;
     }
     try {
       const qr = window.qrcode(0, "M");
       qr.addData(text);
       qr.make();
       const count = qr.getModuleCount();
-      const size = 240;
-      const quiet = 16;
       const cell = (size - quiet * 2) / count;
       const canvas = document.createElement("canvas");
       canvas.width = size;
@@ -476,10 +474,20 @@
           }
         }
       }
-      box.appendChild(canvas);
+      container.appendChild(canvas);
+      return true;
     } catch {
-      box.innerHTML = '<span class="help-text">網址過長或格式不支援，無法產生 QR Code</span>';
+      container.innerHTML = '<span class="help-text">網址過長或格式不支援，無法產生 QR Code</span>';
+      return false;
     }
+  }
+
+  function renderQrCode(url) {
+    drawQrCanvas(el.qrCodeBox, url, 240, 16);
+  }
+
+  function initMiniQrCode() {
+    drawQrCanvas(el.qrMiniBox, window.location.href, 96, 4);
   }
 
   function openQrModal() {
@@ -606,6 +614,7 @@
   }
 
   initTheme();
+  initMiniQrCode();
   bindEvents();
   loadData();
 })();
