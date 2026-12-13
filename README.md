@@ -1,13 +1,19 @@
 # 衛生福利部嘉義醫院處方集 APP
 
-本專案旨在將衛生福利部嘉義醫院處方集資料（`1150504衛生福利部嘉義醫院處方集.docx`）整理並建置為便於查詢與應用的處方集應用程式。
+本專案將衛生福利部嘉義醫院處方集（`1150504衛生福利部嘉義醫院處方集.docx`）解析為結構化資料，並建置為純靜態 **RWD 網頁版院內處方集查詢系統**，支援 Google Sheets 唯讀同步與本地 JSON 雙軌離線備援。
 
-## 目錄結構與核心文件
-- `AGENTS.md`：專案固定規則、醫療資料正確性原則與版本控制規範。
-- `ANTIGRAVITY.md`：AntiGravity 工作區入口與文件索引。
-- `handoff.md`：目前開發進度、待確認事項與下一步交接紀錄。
-- `1150504衛生福利部嘉義醫院處方集.docx`：院內處方集原始文件。
-- `.gitignore`：排除 Office 暫存鎖定檔（`~$*`）、環境變數與建置產物。
+## 功能特色
+- **即時多關鍵字模糊搜尋**：支援學名、商品名、中文名、院內碼、ATC 代碼與適應症（空白分隔多關鍵字）。
+- **分類與警示篩選**：支援 14 大類 ATC 藥理分類下拉篩選，以及 `[肝]`、`[腎]`、高警訊 (`HAM`)、狹窄治療指數 (`NTI`) 快速過濾。
+- **雙軌離線備援**：優先同步 Google Sheets 唯讀發佈 CSV，斷網或異常時自動切換 `localStorage` 快取或本地 `output/formulary.json`。
+- **夜間深色模式**：一鍵切換高對比深／淺色主題，適合病房與急診查藥。
+- **一鍵轉檔腳本**：執行 `python scripts/parse_formulary.py` 即可由新版 `.docx` 重新產出 `output/formulary.json` 與 `output/formulary.csv`（688 筆品項）。
 
-## 狀態
-目前已完成工作區初始化，待確認專案需求規格與技術架構後展開資料解析與開發。
+## 目錄結構
+- `index.html`、`css/style.css`、`js/config.js`、`js/app.js`：RWD 網頁應用程式。
+- `scripts/parse_formulary.py`：處方集 `.docx` 轉檔腳本。
+- `output/formulary.json`、`output/formulary.csv`：解析後之標準 JSON 與 Google Sheets 匯入用 CSV。
+- `AGENTS.md`、`ANTIGRAVITY.md`、`handoff.md`、`rdq/`：專案規範、工作區入口、交接進度與已確認之 RDQ 規格卡。
+
+## 開發歷史／Changelog
+- **2026-12-13**：完成專案初始化、RDQ 需求訪談確認、`.docx` 解析（688 筆藥品，0 警告）與 RWD 網頁處方集建置及本機瀏覽器驗證。
