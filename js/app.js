@@ -34,6 +34,14 @@
     sheetUrlInput: document.getElementById("sheetUrlInput"),
     btnSaveSource: document.getElementById("btnSaveSource"),
     btnReloadData: document.getElementById("btnReloadData"),
+    btnQrCode: document.getElementById("btnQrCode"),
+    qrModal: document.getElementById("qrModal"),
+    btnCloseQr: document.getElementById("btnCloseQr"),
+    qrCodeBox: document.getElementById("qrCodeBox"),
+    qrLocalHint: document.getElementById("qrLocalHint"),
+    qrUrlInput: document.getElementById("qrUrlInput"),
+    btnCopyQrUrl: document.getElementById("btnCopyQrUrl"),
+    btnDownloadQr: document.getElementById("btnDownloadQr"),
   };
 
   function escapeHtml(str) {
@@ -428,6 +436,66 @@
     el.detailModal.classList.add("hidden");
   }
 
+  function renderQrCode(url) {
+    const box = el.qrCodeBox;
+    if (!box) return;
+    box.innerHTML = "";
+    const text = String(url || "").trim();
+    if (!text) {
+      box.innerHTML = '<span class="help-text">請輸入網址以產生 QR Code</span>';
+      return;
+    }
+    if (typeof window.qrcode !== "function") {
+      box.innerHTML = '<span class="help-text">QR Code 模組尚未載入</span>';
+      return;
+    }
+    try {
+      const qr = window.qrcode(0, "M");
+      qr.addData(text);
+      qr.make();
+      const count = qr.getModuleCount();
+      const size = 240;
+      const quiet = 16;
+      const cell = (size - quiet * 2) / count;
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, size, size);
+      ctx.fillStyle = "#0f172a";
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (qr.isDark(r, c)) {
+            ctx.fillRect(
+              Math.floor(quiet + c * cell),
+              Math.floor(quiet + r * cell),
+              Math.ceil(cell),
+              Math.ceil(cell)
+            );
+          }
+        }
+      }
+      box.appendChild(canvas);
+    } catch {
+      box.innerHTML = '<span class="help-text">網址過長或格式不支援，無法產生 QR Code</span>';
+    }
+  }
+
+  function openQrModal() {
+    const currentUrl = window.location.href;
+    el.qrUrlInput.value = currentUrl;
+    const isLocal = /^(file:|https?:\/\/(localhost|127\.0\.0\.1))/i.test(currentUrl);
+    el.qrLocalHint.classList.toggle("hidden", !isLocal);
+    renderQrCode(currentUrl);
+    el.qrModal.classList.remove("hidden");
+    el.btnCloseQr.focus();
+  }
+
+  function closeQrModal() {
+    el.qrModal.classList.add("hidden");
+  }
+
   function initTheme() {
     const saved = localStorage.getItem(THEME_KEY);
     if (saved === "dark") {
@@ -495,10 +563,44 @@
       loadData();
     });
 
+    el.btnQrCode.addEventListener("click", openQrModal);
+    el.btnCloseQr.addEventListener("click", closeQrModal);
+    el.qrModal.addEventListener("click", (e) => {
+      if (e.target === el.qrModal) closeQrModal();
+    });
+    el.qrUrlInput.addEventListener("input", () => {
+      const val = el.qrUrlInput.value.trim();
+      const isLocal = /^(file:|https?:\/\/(localhost|127\.0\.0\.1))/i.test(val);
+      el.qrLocalHint.classList.toggle("hidden", !isLocal);
+      renderQrCode(val);
+    });
+    el.btnCopyQrUrl.addEventListener("click", async () => {
+      const text = el.qrUrlInput.value.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        el.btnCopyQrUrl.textContent = "已複製 ✓";
+        setTimeout(() => {
+          el.btnCopyQrUrl.textContent = "複製連結";
+        }, 1800);
+      } catch {
+        el.qrUrlInput.select();
+      }
+    });
+    el.btnDownloadQr.addEventListener("click", () => {
+      const canvas = el.qrCodeBox.querySelector("canvas");
+      if (!canvas) return;
+      const link = document.createElement("a");
+      link.download = "chiayi-formulary-qrcode.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeDetailModal();
         el.sourceModal.classList.add("hidden");
+        closeQrModal();
       }
     });
   }
