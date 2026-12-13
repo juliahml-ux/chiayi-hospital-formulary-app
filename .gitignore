@@ -1,0 +1,45 @@
+# OS & Cloud Drive
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Microsoft Office temporary / lock files & local source data
+~$*
+*.tmp
+1150504衛生福利部嘉義醫院處方集.docx
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*passwd*
+*password*
+*.key
+*.pem
+*.token
+api_key*
+secret*
+config/private.*
+config/credentials.*
+
+# Dependencies & Build outputs
+node_modules/
+dist/
+build/
+.next/
+out/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Editor / IDE
+.idea/
+.vscode/*
+!.vscode/extensions.json
