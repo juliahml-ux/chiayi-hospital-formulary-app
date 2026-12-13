@@ -1,7 +1,6 @@
 (() => {
   const CFG = window.FORMULARY_CONFIG || {};
   const CACHE_KEY = "chiayi_formulary_cache_v1";
-  const SHEET_URL_KEY = "chiayi_formulary_sheet_url_v1";
   const THEME_KEY = "chiayi_formulary_theme_v1";
   const PAGE_SIZE = 80;
 
@@ -19,8 +18,7 @@
     drugGrid: document.getElementById("drugGrid"),
     emptyState: document.getElementById("emptyState"),
     btnResetFilters: document.getElementById("btnResetFilters"),
-    syncStatus: document.getElementById("syncStatus"),
-    syncText: document.getElementById("syncText"),
+    lastUpdatedText: document.getElementById("lastUpdatedText"),
     btnTheme: document.getElementById("btnTheme"),
     detailModal: document.getElementById("detailModal"),
     modalBadges: document.getElementById("modalBadges"),
@@ -28,12 +26,6 @@
     modalSubtitle: document.getElementById("modalSubtitle"),
     modalBody: document.getElementById("modalBody"),
     btnCloseModal: document.getElementById("btnCloseModal"),
-    btnDataSource: document.getElementById("btnDataSource"),
-    sourceModal: document.getElementById("sourceModal"),
-    btnCloseSource: document.getElementById("btnCloseSource"),
-    sheetUrlInput: document.getElementById("sheetUrlInput"),
-    btnSaveSource: document.getElementById("btnSaveSource"),
-    btnReloadData: document.getElementById("btnReloadData"),
     btnQrCode: document.getElementById("btnQrCode"),
     qrMiniBox: document.getElementById("qrMiniBox"),
     qrModal: document.getElementById("qrModal"),
@@ -165,25 +157,23 @@
     }
   }
 
-  function setSyncState(mode, label) {
-    el.syncStatus.classList.remove("offline", "error");
-    if (mode === "offline") el.syncStatus.classList.add("offline");
-    if (mode === "error") el.syncStatus.classList.add("error");
-    el.syncText.textContent = label;
+  function updateLastUpdatedDisplay(meta) {
+    if (!el.lastUpdatedText) return;
+    const cfgDate = (CFG.LAST_UPDATED || "").trim();
+    const metaDate = meta && meta.generated_at ? String(meta.generated_at).slice(0, 10) : "";
+    el.lastUpdatedText.textContent = cfgDate || metaDate || "-";
   }
 
   function getSheetUrl() {
-    const saved = localStorage.getItem(SHEET_URL_KEY);
-    if (saved !== null && saved.trim() !== "") return saved.trim();
     return (CFG.GOOGLE_SHEETS_CSV_URL || "").trim();
   }
 
   async function loadData() {
     const sheetUrl = getSheetUrl();
     const timeout = CFG.FETCH_TIMEOUT_MS || 6000;
+    updateLastUpdatedDisplay(window.FORMULARY_FALLBACK_DATA && window.FORMULARY_FALLBACK_DATA.meta);
 
     if (sheetUrl) {
-      setSyncState("online", "雲端同步中...");
       try {
         const res = await fetchWithTimeout(sheetUrl, timeout);
         const csvText = await res.text();
@@ -194,7 +184,6 @@
             CACHE_KEY,
             JSON.stringify({ savedAt: new Date().toLocaleString("zh-TW"), items })
           );
-          setSyncState("online", `Google Sheets 已同步 (${items.length})`);
           onDataReady();
           return;
         }
@@ -209,7 +198,6 @@
           const cached = JSON.parse(cachedRaw);
           if (Array.isArray(cached.items) && cached.items.length > 0) {
             allDrugs = cached.items.map(normalizeItem);
-            setSyncState("offline", `離線快取 (${cached.savedAt || "已快取"})`);
             onDataReady();
             return;
           }
@@ -224,25 +212,18 @@
       const json = await res.json();
       const rawItems = Array.isArray(json) ? json : json.items || [];
       allDrugs = rawItems.map(normalizeItem);
-      const label = sheetUrl
-        ? `雲端異常·已切本地備援 (${allDrugs.length})`
-        : `本地 JSON (${allDrugs.length} 筆)`;
-      setSyncState(sheetUrl ? "offline" : "online", label);
+      if (json && json.meta) updateLastUpdatedDisplay(json.meta);
       onDataReady();
     } catch (err) {
       const fb = window.FORMULARY_FALLBACK_DATA;
       const fbItems = fb && Array.isArray(fb.items) ? fb.items : [];
       if (fbItems.length > 0) {
         allDrugs = fbItems.map(normalizeItem);
-        const label = sheetUrl
-          ? `雲端異常·離線備援 (${allDrugs.length})`
-          : `離線模式 (${allDrugs.length} 筆)`;
-        setSyncState(sheetUrl ? "offline" : "online", label);
+        updateLastUpdatedDisplay(fb.meta);
         onDataReady();
         return;
       }
       console.error("無法載入處方集資料:", err);
-      setSyncState("error", "資料載入失敗");
       el.resultCount.textContent = "無法載入資料，請確認 Google Sheets CSV 網址或本地資料檔是否完整。";
     }
   }
@@ -553,24 +534,6 @@
       if (e.target === el.detailModal) closeDetailModal();
     });
 
-    el.btnDataSource.addEventListener("click", () => {
-      el.sheetUrlInput.value = getSheetUrl();
-      el.sourceModal.classList.remove("hidden");
-    });
-    el.btnCloseSource.addEventListener("click", () => el.sourceModal.classList.add("hidden"));
-    el.sourceModal.addEventListener("click", (e) => {
-      if (e.target === el.sourceModal) el.sourceModal.classList.add("hidden");
-    });
-    el.btnSaveSource.addEventListener("click", () => {
-      localStorage.setItem(SHEET_URL_KEY, el.sheetUrlInput.value.trim());
-      el.sourceModal.classList.add("hidden");
-      loadData();
-    });
-    el.btnReloadData.addEventListener("click", () => {
-      el.sourceModal.classList.add("hidden");
-      loadData();
-    });
-
     el.btnQrCode.addEventListener("click", openQrModal);
     el.btnCloseQr.addEventListener("click", closeQrModal);
     el.qrModal.addEventListener("click", (e) => {
@@ -607,7 +570,6 @@
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         closeDetailModal();
-        el.sourceModal.classList.add("hidden");
         closeQrModal();
       }
     });

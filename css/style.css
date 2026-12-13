@@ -118,6 +118,23 @@ body {
   color: var(--text-muted);
 }
 
+.update-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.update-badge strong {
+  color: var(--primary);
+  font-weight: 700;
+}
+
 .header-actions {
   display: flex;
   align-items: center;

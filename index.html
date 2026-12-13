@@ -17,14 +17,12 @@
         </div>
       </div>
 
+      <div id="lastUpdatedBadge" class="update-badge" title="處方集資料維護更新日期">
+        <span>維護更新日：</span>
+        <strong id="lastUpdatedText">2026-12-13</strong>
+      </div>
+
       <div class="header-actions">
-        <div id="syncStatus" class="sync-pill" title="目前資料來源與同步狀態">
-          <span class="sync-dot"></span>
-          <span id="syncText">載入中...</span>
-        </div>
-        <button id="btnDataSource" class="icon-btn" type="button" title="Google Sheets 資料源設定">
-          資料源
-        </button>
         <button id="btnQrCode" class="qr-mini-btn" type="button" aria-label="點擊放大 QR Code 供掃描" title="點擊放大 QR Code 供掃描">
           <span id="qrMiniBox" class="qr-mini-box"></span>
         </button>
@@ -93,35 +91,6 @@
         <button id="btnCloseModal" class="close-btn" type="button" aria-label="關閉視窗">✕</button>
       </div>
       <div id="modalBody" class="modal-body"></div>
-    </div>
-  </div>
-
-  <!-- 資料源設定 Modal -->
-  <div id="sourceModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="sourceModalTitle">
-    <div class="modal-card modal-card-sm">
-      <div class="modal-header">
-        <div>
-          <h2 id="sourceModalTitle" class="modal-title">Google Sheets 資料源設定</h2>
-          <p class="modal-subtitle">設定唯讀 CSV 發佈連結以啟用即時同步與離線快取備援</p>
-        </div>
-        <button id="btnCloseSource" class="close-btn" type="button" aria-label="關閉視窗">✕</button>
-      </div>
-      <div class="modal-body">
-        <label for="sheetUrlInput" class="field-label">Google Sheets 發佈 CSV 網址（唯讀）</label>
-        <input
-          id="sheetUrlInput"
-          type="url"
-          class="text-input"
-          placeholder="https://docs.google.com/spreadsheets/d/.../pub?output=csv"
-        />
-        <p class="help-text">
-          若留空，系統將自動載入本地備援檔案 <code>output/formulary.json</code>。設定後將儲存於本機瀏覽器，並優先向雲端同步；斷網時自動改用快取或本地 JSON。
-        </p>
-        <div class="modal-actions">
-          <button id="btnReloadData" class="secondary-btn" type="button">僅重新同步</button>
-          <button id="btnSaveSource" class="primary-btn" type="button">儲存並同步</button>
-        </div>
-      </div>
     </div>
   </div>
 
