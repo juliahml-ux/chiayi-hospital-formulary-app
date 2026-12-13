@@ -242,7 +242,15 @@ def main():
         },
         "items": drugs,
     }
-    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+    json_text = json.dumps(payload, ensure_ascii=False, indent=2)
+    json_path.write_text(json_text, encoding="utf-8")
+
+    # 寫出 JS 內嵌備援檔（支援直接雙擊 index.html 以 file:// 離線開啟）
+    js_fallback_path = OUTPUT_DIR / "formulary_data.js"
+    js_fallback_path.write_text(
+        f"window.FORMULARY_FALLBACK_DATA = {json_text};\n",
+        encoding="utf-8",
+    )
 
     # 寫出 CSV (UTF-8 with BOM 方便 Excel / Google Sheets 直接匯入)
     csv_path = OUTPUT_DIR / "formulary.csv"

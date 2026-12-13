@@ -208,7 +208,7 @@
       } catch (_) {}
     }
 
-    // 本地 JSON 備援
+    // 本地 JSON 備援（HTTP fetch 優先，若為 file:// 直接雙擊開啟則自動改用內嵌 JS 備援）
     try {
       const localUrl = CFG.LOCAL_JSON_URL || "output/formulary.json";
       const res = await fetchWithTimeout(localUrl, timeout);
@@ -221,9 +221,20 @@
       setSyncState(sheetUrl ? "offline" : "online", label);
       onDataReady();
     } catch (err) {
+      const fb = window.FORMULARY_FALLBACK_DATA;
+      const fbItems = fb && Array.isArray(fb.items) ? fb.items : [];
+      if (fbItems.length > 0) {
+        allDrugs = fbItems.map(normalizeItem);
+        const label = sheetUrl
+          ? `雲端異常·離線備援 (${allDrugs.length})`
+          : `離線模式 (${allDrugs.length} 筆)`;
+        setSyncState(sheetUrl ? "offline" : "online", label);
+        onDataReady();
+        return;
+      }
       console.error("無法載入處方集資料:", err);
       setSyncState("error", "資料載入失敗");
-      el.resultCount.textContent = "無法載入資料，請確認處於 HTTP 伺服器環境或檢查網路設定。";
+      el.resultCount.textContent = "無法載入資料，請確認 Google Sheets CSV 網址或本地資料檔是否完整。";
     }
   }
 
