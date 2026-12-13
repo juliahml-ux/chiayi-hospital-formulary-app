@@ -33,6 +33,17 @@ FIELD_PREFIXES = [
 DRUG_HEADER_RE = re.compile(r"^(.*)\[\s*([A-Za-z0-9\-_]{3,15})\s*\]\s*$")
 CODE_TOKEN_RE = re.compile(r"\[\s*([A-Za-z0-9\-_]{3,15})\s*\]")
 
+# 藥劑科葉藥師確認之原處方集誤植代碼修正對照表（key 為 brand_name 前綴小寫）
+CODE_OVERRIDES = [
+    ("nicotinell tts", "NICE05"),
+    ("tecentriq", ""),
+    ("sulfin", ""),
+    ("flexer er", "CYCO09"),
+    ("budida", "DUTO03"),
+    ("hemodin", "HEME00"),
+    ("devik", "B-DO18"),
+]
+
 
 def extract_blocks(docx_path: Path):
     """從 docx XML 依序提取段落與表格。"""
@@ -138,8 +149,14 @@ def parse_formulary(docx_path: Path):
 
         if btype == "tbl":
             if current_drug is not None:
-                target = current_field if current_field in ("rx", "dosage", "ci", "ae", "note") else "note"
-                current_drug[target].append(text)
+                fkey, fval = match_field_prefix(text)
+                if fkey is not None:
+                    current_field = fkey
+                    if fval:
+                        current_drug[fkey].append(fval)
+                else:
+                    target = current_field if current_field in ("rx", "dosage", "ci", "ae", "note") else "note"
+                    current_drug[target].append(text)
             else:
                 warnings.append(f"Block {idx}: 表格未歸屬任何藥品 -> {text[:60]}")
             continue
@@ -169,6 +186,21 @@ def parse_formulary(docx_path: Path):
                 current_drug[fkey].append(fval)
             continue
 
+        # 若剛建立藥品標題尚未進入 Rx 欄位，且本行是純中文說明（如 Rhogam 下的「抗RH因子球蛋白注射液」），視為中文名而非新藥品
+        if (
+            current_drug is not None
+            and current_field is None
+            and not CODE_TOKEN_RE.search(text)
+            and re.search(r"[\u4e00-\u9fff]", text)
+            and not text.startswith("[")
+        ):
+            current_drug["chinese_name"] = (
+                f"{current_drug['chinese_name']} {text}".strip()
+                if current_drug["chinese_name"]
+                else text
+            )
+            continue
+
         # 偷看下一個非空段落是否為 Rx:，若是則本行必為藥品標題行
         next_non_empty = next(
             (blocks[j][2] for j in range(idx + 1, min(idx + 6, len(blocks))) if blocks[j][2]),
@@ -180,8 +212,14 @@ def parse_formulary(docx_path: Path):
         header = parse_drug_header(text, force=is_next_rx)
         if header is not None:
             flush_drug()
+            bname_lower = header["brand_name"].lower()
+            fixed_code = header["code"]
+            for prefix, override_code in CODE_OVERRIDES:
+                if bname_lower.startswith(prefix):
+                    fixed_code = override_code
+                    break
             current_drug = {
-                "code": header["code"],
+                "code": fixed_code,
                 "brand_name": header["brand_name"],
                 "hepatic_adjust": header["hepatic_adjust"],
                 "renal_adjust": header["renal_adjust"],

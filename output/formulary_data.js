@@ -1,8 +1,8 @@
 window.FORMULARY_FALLBACK_DATA = {
   "meta": {
     "source": "1150504衛生福利部嘉義醫院處方集.docx",
-    "generated_at": "2026-12-13 18:08:36",
-    "total_count": 688
+    "generated_at": "2026-12-13 18:58:31",
+    "total_count": 687
   },
   "items": [
     {
@@ -2142,7 +2142,7 @@ window.FORMULARY_FALLBACK_DATA = {
       "leaflet_url": ""
     },
     {
-      "code": "CALI02",
+      "code": "B-DO18",
       "brand_name": "Devik",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -4422,7 +4422,7 @@ window.FORMULARY_FALLBACK_DATA = {
       "leaflet_url": ""
     },
     {
-      "code": "HEPE00",
+      "code": "HEME00",
       "brand_name": "Hemodin",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -7086,7 +7086,7 @@ window.FORMULARY_FALLBACK_DATA = {
       "leaflet_url": ""
     },
     {
-      "code": "FINO05",
+      "code": "DUTO03",
       "brand_name": "Budida",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -9326,30 +9326,6 @@ window.FORMULARY_FALLBACK_DATA = {
       "atc_group_2": "J06. IMMUNE SERA AND IMMUNOGLOBULINS",
       "atc_group_3": "B. IMMUNOGLOBULINS",
       "sub_group": "Specific immunoglobulins",
-      "rx": "",
-      "dosage": "",
-      "ci": "",
-      "ae": "",
-      "note": "",
-      "category": "",
-      "atc_code": "",
-      "chinese_name": "",
-      "indication": "",
-      "high_alert": "",
-      "nti": "",
-      "dispensing_note": "",
-      "image_url": "",
-      "leaflet_url": ""
-    },
-    {
-      "code": "",
-      "brand_name": "抗RH因子球蛋白注射液",
-      "hepatic_adjust": false,
-      "renal_adjust": false,
-      "atc_group_1": "7. ANTIINFECTIVES FOR SYSTEMIC USE",
-      "atc_group_2": "J06. IMMUNE SERA AND IMMUNOGLOBULINS",
-      "atc_group_3": "B. IMMUNOGLOBULINS",
-      "sub_group": "Specific immunoglobulins",
       "rx": "Gamma Globulin, Anti-Rho (D) 1500 IU/syringe",
       "dosage": "IM one syringe, preferably within 72 hours of delivery",
       "ci": "never administer to the neonate",
@@ -9357,7 +9333,7 @@ window.FORMULARY_FALLBACK_DATA = {
       "note": "",
       "category": "C",
       "atc_code": "J06BB01",
-      "chinese_name": "",
+      "chinese_name": "抗RH因子球蛋白注射液",
       "indication": "",
       "high_alert": "",
       "nti": "",
@@ -9870,7 +9846,7 @@ window.FORMULARY_FALLBACK_DATA = {
       "leaflet_url": ""
     },
     {
-      "code": "BEVI00",
+      "code": "",
       "brand_name": "Tecentriq",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -10830,7 +10806,7 @@ window.FORMULARY_FALLBACK_DATA = {
       "leaflet_url": ""
     },
     {
-      "code": "BACO19",
+      "code": "CYCO09",
       "brand_name": "Flexer ER",
       "hepatic_adjust": false,
       "renal_adjust": true,
@@ -10902,7 +10878,7 @@ window.FORMULARY_FALLBACK_DATA = {
       "leaflet_url": ""
     },
     {
-      "code": "URIO25",
+      "code": "",
       "brand_name": "Sulfin",
       "hepatic_adjust": false,
       "renal_adjust": true,
@@ -14406,7 +14382,7 @@ window.FORMULARY_FALLBACK_DATA = {
       "leaflet_url": ""
     },
     {
-      "code": "NICO12",
+      "code": "NICE05",
       "brand_name": "Nicotinell TTS",
       "hepatic_adjust": false,
       "renal_adjust": true,
@@ -16502,11 +16478,11 @@ window.FORMULARY_FALLBACK_DATA = {
       "atc_group_2": "V08. CONTRAST MEDIA",
       "atc_group_3": "C. MAGNETIC RESONANCE IMAGING CONTRAST MEDIA",
       "sub_group": "Paramagnetic contrast media",
-      "rx": "",
+      "rx": "Gadoxetic acid disodium\n0.25mmol/ml, 10ml/Syringe",
       "dosage": "liver lesions: IV 0.025 mmol/kg (0.1 mL/kg)",
       "ci": "hypersensitivity to gadoxetic acid disodium",
       "ae": "nephrogenic systemic fibrosis (NSF), headache, hypotension, nausea, allergy",
-      "note": "Rx: Gadoxetic acid disodium",
+      "note": "",
       "category": "C",
       "atc_code": "V08CA10",
       "chinese_name": "",

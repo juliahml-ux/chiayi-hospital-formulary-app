@@ -1,6 +1,7 @@
 (() => {
   const CFG = window.FORMULARY_CONFIG || {};
   const CACHE_KEY = "chiayi_formulary_cache_v1";
+  const SYNC_META_KEY = "chiayi_formulary_sync_meta_v1";
   const THEME_KEY = "chiayi_formulary_theme_v1";
   const PAGE_SIZE = 80;
 
@@ -155,11 +156,44 @@
     }
   }
 
-  function updateLastUpdatedDisplay(meta) {
+  function getTodayLocalDate() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, "0");
+    const d = String(now.getDate()).padStart(2, "0");
+    return `${y}-${m}-${d}`;
+  }
+
+  function hashString(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return (h >>> 0).toString(16);
+  }
+
+  function resolveSheetUpdatedDate(csvText, fallbackMeta) {
+    const hash = hashString(csvText);
+    const metaDate = fallbackMeta && fallbackMeta.generated_at ? String(fallbackMeta.generated_at).slice(0, 10) : "";
+    try {
+      const prev = JSON.parse(localStorage.getItem(SYNC_META_KEY) || "null");
+      if (prev && prev.hash === hash && prev.updatedDate) {
+        return prev.updatedDate;
+      }
+      const nextDate = prev && prev.hash ? getTodayLocalDate() : (metaDate || getTodayLocalDate());
+      localStorage.setItem(SYNC_META_KEY, JSON.stringify({ hash, updatedDate: nextDate }));
+      return nextDate;
+    } catch {
+      return metaDate || getTodayLocalDate();
+    }
+  }
+
+  function updateLastUpdatedDisplay(meta, overrideDate = "") {
     if (!el.lastUpdatedText) return;
     const cfgDate = (CFG.LAST_UPDATED || "").trim();
     const metaDate = meta && meta.generated_at ? String(meta.generated_at).slice(0, 10) : "";
-    el.lastUpdatedText.textContent = cfgDate || metaDate || "-";
+    el.lastUpdatedText.textContent = overrideDate || cfgDate || metaDate || getTodayLocalDate();
   }
 
   function getSheetUrl() {
@@ -169,7 +203,8 @@
   async function loadData() {
     const sheetUrl = getSheetUrl();
     const timeout = CFG.FETCH_TIMEOUT_MS || 6000;
-    updateLastUpdatedDisplay(window.FORMULARY_FALLBACK_DATA && window.FORMULARY_FALLBACK_DATA.meta);
+    const fallbackMeta = window.FORMULARY_FALLBACK_DATA && window.FORMULARY_FALLBACK_DATA.meta;
+    updateLastUpdatedDisplay(fallbackMeta);
 
     if (sheetUrl) {
       try {
@@ -178,9 +213,11 @@
         const items = parseCsv(csvText);
         if (items.length > 0) {
           allDrugs = items;
+          const syncedDate = resolveSheetUpdatedDate(csvText, fallbackMeta);
+          updateLastUpdatedDisplay(fallbackMeta, syncedDate);
           localStorage.setItem(
             CACHE_KEY,
-            JSON.stringify({ savedAt: new Date().toLocaleString("zh-TW"), items })
+            JSON.stringify({ savedAt: new Date().toLocaleString("zh-TW"), updatedDate: syncedDate, items })
           );
           onDataReady();
           return;
@@ -196,6 +233,7 @@
           const cached = JSON.parse(cachedRaw);
           if (Array.isArray(cached.items) && cached.items.length > 0) {
             allDrugs = cached.items.map(normalizeItem);
+            if (cached.updatedDate) updateLastUpdatedDisplay(fallbackMeta, cached.updatedDate);
             onDataReady();
             return;
           }
@@ -396,7 +434,12 @@
       links.push(`<a class="link-btn" href="${escapeHtml(d.leaflet_url)}" target="_blank" rel="noopener noreferrer">檢視仿單連結</a>`);
     }
 
+    const pregNoteHtml = d.category
+      ? `<p class="preg-note">孕婦分級 ${escapeHtml(d.category)}：依原處方集標示，FDA 已於 2015 年改採 PLLR 敘述制</p>`
+      : "";
+
     el.modalBody.innerHTML = [
+      pregNoteHtml,
       sectionHtml("藥理分類路徑", [d.atc_group_1, d.atc_group_2, d.atc_group_3, d.sub_group].filter(Boolean).join(" > ")),
       sectionHtml("成分及規格 (Rx)", d.rx),
       sectionHtml("適應症 (Indication)", d.indication),

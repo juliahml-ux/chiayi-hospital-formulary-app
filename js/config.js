@@ -8,10 +8,10 @@
  * 4. 留空時，系統會自動讀取本地備援 output/formulary.json / output/formulary_data.js。
  */
 window.FORMULARY_CONFIG = {
-  GOOGLE_SHEETS_CSV_URL: "",
+  GOOGLE_SHEETS_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSBOT1yHtBHI1quIw4oIsSP2iUlgRhW7pGHoCd1Ccfl1xjqlSPtrp9CcB1eyVlk7PJeHdPlWBzDYhEU/pub?gid=0&single=true&output=csv",
   LOCAL_JSON_URL: "output/formulary.json",
   FETCH_TIMEOUT_MS: 6000,
-  LAST_UPDATED: "2026-12-13",
+  LAST_UPDATED: "",
   HOSPITAL_NAME: "衛生福利部嘉義醫院",
   APP_TITLE: "院內處方集查詢系統",
 };
