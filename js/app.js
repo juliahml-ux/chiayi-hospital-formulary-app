@@ -459,7 +459,12 @@
     el.detailModal.classList.add("hidden");
   }
 
-  function drawQrCanvas(container, url, size, quiet) {
+  function getShareUrl() {
+    const pub = (CFG.PUBLIC_URL || "").trim();
+    return pub || window.location.href;
+  }
+
+  function drawQrCanvas(container, url, targetSize, quietModules) {
     if (!container) return false;
     container.innerHTML = "";
     const text = String(url || "").trim();
@@ -476,23 +481,22 @@
       qr.addData(text);
       qr.make();
       const count = qr.getModuleCount();
-      const cell = (size - quiet * 2) / count;
+      // 使用嚴格整數倍像素繪製，避免非整數取整造成黑白方塊缺口或被侵蝕
+      const totalModules = count + quietModules * 2;
+      const cell = Math.max(2, Math.floor(targetSize / totalModules));
+      const quiet = quietModules * cell;
+      const actualSize = count * cell + quiet * 2;
       const canvas = document.createElement("canvas");
-      canvas.width = size;
-      canvas.height = size;
+      canvas.width = actualSize;
+      canvas.height = actualSize;
       const ctx = canvas.getContext("2d");
       ctx.fillStyle = "#ffffff";
-      ctx.fillRect(0, 0, size, size);
-      ctx.fillStyle = "#0f172a";
+      ctx.fillRect(0, 0, actualSize, actualSize);
+      ctx.fillStyle = "#000000";
       for (let r = 0; r < count; r++) {
         for (let c = 0; c < count; c++) {
           if (qr.isDark(r, c)) {
-            ctx.fillRect(
-              Math.floor(quiet + c * cell),
-              Math.floor(quiet + r * cell),
-              Math.ceil(cell),
-              Math.ceil(cell)
-            );
+            ctx.fillRect(quiet + c * cell, quiet + r * cell, cell, cell);
           }
         }
       }
@@ -505,16 +509,15 @@
   }
 
   function renderQrCode(url) {
-    drawQrCanvas(el.qrCodeBox, url, 240, 16);
+    drawQrCanvas(el.qrCodeBox, url, 280, 4);
   }
 
   function initMiniQrCode() {
-    drawQrCanvas(el.qrMiniBox, window.location.href, 96, 4);
+    drawQrCanvas(el.qrMiniBox, getShareUrl(), 120, 2);
   }
 
   function openQrModal() {
-    const currentUrl = window.location.href;
-    renderQrCode(currentUrl);
+    renderQrCode(getShareUrl());
     el.qrModal.classList.remove("hidden");
     el.btnCloseQr.focus();
   }
@@ -578,7 +581,7 @@
       if (e.target === el.qrModal) closeQrModal();
     });
     el.btnCopyQrUrl.addEventListener("click", async () => {
-      const text = window.location.href;
+      const text = getShareUrl();
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);

@@ -633,6 +633,7 @@ body {
   display: block;
   width: 44px;
   height: 44px;
+  image-rendering: pixelated;
 }
 
 .qr-preview-wrap {
@@ -657,8 +658,9 @@ body {
 .qr-code-box canvas,
 .qr-code-box img {
   display: block;
-  width: 220px;
-  height: 220px;
+  width: 240px;
+  height: 240px;
+  image-rendering: pixelated;
 }
 
 /* Empty & Footer */
