@@ -31,8 +31,6 @@
     qrModal: document.getElementById("qrModal"),
     btnCloseQr: document.getElementById("btnCloseQr"),
     qrCodeBox: document.getElementById("qrCodeBox"),
-    qrLocalHint: document.getElementById("qrLocalHint"),
-    qrUrlInput: document.getElementById("qrUrlInput"),
     btnCopyQrUrl: document.getElementById("btnCopyQrUrl"),
     btnDownloadQr: document.getElementById("btnDownloadQr"),
   };
@@ -293,8 +291,8 @@
 
   function renderBadges(d) {
     const parts = [];
-    if (d.high_alert) parts.push('<span class="badge badge-ham">高警訊 HAM</span>');
-    if (d.nti) parts.push('<span class="badge badge-nti">狹窄治療 NTI</span>');
+    if (d.high_alert) parts.push('<span class="badge badge-ham">高警訊</span>');
+    if (d.nti) parts.push('<span class="badge badge-nti">狹窄治療</span>');
     if (d.hepatic_adjust) parts.push('<span class="badge badge-hepatic">肝調整</span>');
     if (d.renal_adjust) parts.push('<span class="badge badge-renal">腎調整</span>');
     if (d.category) parts.push(`<span class="badge badge-preg">孕婦: ${escapeHtml(d.category)}</span>`);
@@ -473,9 +471,6 @@
 
   function openQrModal() {
     const currentUrl = window.location.href;
-    el.qrUrlInput.value = currentUrl;
-    const isLocal = /^(file:|https?:\/\/(localhost|127\.0\.0\.1))/i.test(currentUrl);
-    el.qrLocalHint.classList.toggle("hidden", !isLocal);
     renderQrCode(currentUrl);
     el.qrModal.classList.remove("hidden");
     el.btnCloseQr.focus();
@@ -539,14 +534,8 @@
     el.qrModal.addEventListener("click", (e) => {
       if (e.target === el.qrModal) closeQrModal();
     });
-    el.qrUrlInput.addEventListener("input", () => {
-      const val = el.qrUrlInput.value.trim();
-      const isLocal = /^(file:|https?:\/\/(localhost|127\.0\.0\.1))/i.test(val);
-      el.qrLocalHint.classList.toggle("hidden", !isLocal);
-      renderQrCode(val);
-    });
     el.btnCopyQrUrl.addEventListener("click", async () => {
-      const text = el.qrUrlInput.value.trim();
+      const text = window.location.href;
       if (!text) return;
       try {
         await navigator.clipboard.writeText(text);
@@ -555,7 +544,7 @@
           el.btnCopyQrUrl.textContent = "複製連結";
         }, 1800);
       } catch {
-        el.qrUrlInput.select();
+        window.prompt("請複製以下連結：", text);
       }
     });
     el.btnDownloadQr.addEventListener("click", () => {

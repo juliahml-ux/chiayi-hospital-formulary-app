@@ -61,8 +61,8 @@
           <button class="filter-chip active" data-filter="all" type="button">全部</button>
           <button class="filter-chip chip-hepatic" data-filter="hepatic" type="button">[肝] 肝調整</button>
           <button class="filter-chip chip-renal" data-filter="renal" type="button">[腎] 腎調整</button>
-          <button class="filter-chip chip-ham" data-filter="ham" type="button">高警訊 HAM</button>
-          <button class="filter-chip chip-nti" data-filter="nti" type="button">狹窄治療 NTI</button>
+          <button class="filter-chip chip-ham" data-filter="ham" type="button">高警訊</button>
+          <button class="filter-chip chip-nti" data-filter="nti" type="button">狹窄治療</button>
         </div>
       </div>
 
@@ -109,18 +109,8 @@
       <div class="modal-body">
         <div class="qr-preview-wrap">
           <div id="qrCodeBox" class="qr-code-box" aria-label="處方集網頁 QR Code"></div>
-          <p id="qrLocalHint" class="help-text hidden">
-            偵測到目前為本機檔案或區網位址，若要提供給院內同仁掃描，請部署至靜態網站後於下方輸入公開網址。
-          </p>
         </div>
-        <label for="qrUrlInput" class="field-label">掃描目標網址</label>
-        <input
-          id="qrUrlInput"
-          type="url"
-          class="text-input"
-          placeholder="https://..."
-        />
-        <div class="modal-actions">
+        <div class="modal-actions modal-actions-center">
           <button id="btnCopyQrUrl" class="secondary-btn" type="button">複製連結</button>
           <button id="btnDownloadQr" class="primary-btn" type="button">下載 QR Code</button>
         </div>
