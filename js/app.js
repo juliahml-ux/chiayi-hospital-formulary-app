@@ -22,7 +22,6 @@
     lastUpdatedText: document.getElementById("lastUpdatedText"),
     btnTheme: document.getElementById("btnTheme"),
     detailModal: document.getElementById("detailModal"),
-    modalBadges: document.getElementById("modalBadges"),
     modalTitle: document.getElementById("modalTitle"),
     modalSubtitle: document.getElementById("modalSubtitle"),
     modalBody: document.getElementById("modalBody"),
@@ -327,13 +326,11 @@
     renderCards(tokens.length > 0);
   }
 
-  function renderBadges(d) {
+  function renderCardBadges(d) {
     const parts = [];
-    if (d.high_alert) parts.push('<span class="badge badge-ham">高警訊</span>');
-    if (d.nti) parts.push('<span class="badge badge-nti">狹窄治療</span>');
-    if (d.hepatic_adjust) parts.push('<span class="badge badge-hepatic">肝調整</span>');
-    if (d.renal_adjust) parts.push('<span class="badge badge-renal">腎調整</span>');
-    if (d.category) parts.push(`<span class="badge badge-preg">孕婦: ${escapeHtml(d.category)}</span>`);
+    if (d.hepatic_adjust) parts.push('<span class="badge badge-hepatic">肝調節</span>');
+    if (d.renal_adjust) parts.push('<span class="badge badge-renal">腎調節</span>');
+    if (d.category) parts.push(`<span class="badge badge-preg">孕婦 ${escapeHtml(d.category)}</span>`);
     return parts.join("");
   }
 
@@ -351,22 +348,18 @@
     const showList = isSearching ? filteredDrugs : filteredDrugs.slice(0, visibleLimit);
     const html = showList
       .map((d, idx) => {
-        const title = d.chinese_name
-          ? `${escapeHtml(d.brand_name)}（${escapeHtml(d.chinese_name)}）`
+        const titleHtml = d.chinese_name
+          ? `${escapeHtml(d.brand_name)} <span class="drug-cn">（${escapeHtml(d.chinese_name)}）</span>`
           : escapeHtml(d.brand_name);
+        const badgesHtml = renderCardBadges(d);
         return `
-        <article class="drug-card" data-idx="${idx}" tabindex="0" role="button" aria-label="檢視 ${escapeHtml(d.brand_name)}">
+        <article class="drug-card" data-idx="${idx}" tabindex="0" role="button" aria-label="檢視 ${escapeHtml(d.brand_name)} 詳細資料">
           <div class="card-top">
-            <h3 class="drug-name">${title}</h3>
+            <h3 class="drug-name">${titleHtml}</h3>
             ${d.code ? `<span class="drug-code">${escapeHtml(d.code)}</span>` : ""}
           </div>
-          <div class="badges-row">${renderBadges(d)}</div>
-          <p class="drug-rx"><strong>Rx:</strong> ${escapeHtml(d.rx || d.note || "（詳見內文）")}</p>
-          ${d.dosage ? `<p class="drug-dosage-preview"><strong>Dosage:</strong> ${escapeHtml(d.dosage)}</p>` : ""}
-          <div class="card-footer">
-            <span>${escapeHtml(d.atc_code ? `ATC: ${d.atc_code}` : "ATC: -")}</span>
-            <span>${escapeHtml(d.sub_group || d.atc_group_2 || "")}</span>
-          </div>
+          ${d.rx ? `<p class="drug-rx">${escapeHtml(d.rx)}</p>` : ""}
+          ${badgesHtml ? `<div class="badges-row">${badgesHtml}</div>` : ""}
         </article>`;
       })
       .join("");
@@ -413,16 +406,12 @@
 
   function openDetailModal(d) {
     if (!d) return;
-    el.modalBadges.innerHTML = renderBadges(d);
-    el.modalTitle.textContent = d.chinese_name
-      ? `${d.brand_name}（${d.chinese_name}）`
-      : d.brand_name;
+    el.modalTitle.textContent = d.brand_name || "藥品詳細資料";
 
     const subParts = [
-      d.code ? `院內碼：${d.code}` : "",
       d.atc_code ? `ATC：${d.atc_code}` : "",
-      d.atc_group_1,
-      d.atc_group_2,
+      d.high_alert ? "高警訊藥品" : "",
+      d.nti ? "狹窄治療指數" : "",
     ].filter(Boolean);
     el.modalSubtitle.textContent = subParts.join(" ｜ ");
 
@@ -434,22 +423,20 @@
       links.push(`<a class="link-btn" href="${escapeHtml(d.leaflet_url)}" target="_blank" rel="noopener noreferrer">檢視仿單連結</a>`);
     }
 
-    const pregNoteHtml = d.category
-      ? `<p class="preg-note">孕婦分級 ${escapeHtml(d.category)}：依原處方集標示，FDA 已於 2015 年改採 PLLR 敘述制</p>`
-      : "";
-
-    el.modalBody.innerHTML = [
-      pregNoteHtml,
-      sectionHtml("藥理分類路徑", [d.atc_group_1, d.atc_group_2, d.atc_group_3, d.sub_group].filter(Boolean).join(" > ")),
-      sectionHtml("成分及規格 (Rx)", d.rx),
+    const bodyHtml = [
+      sectionHtml("藥理分類", [d.atc_group_1, d.atc_group_2, d.atc_group_3, d.sub_group].filter(Boolean).join(" > ")),
       sectionHtml("適應症 (Indication)", d.indication),
-      sectionHtml("標準用法用量 (Dosage)", d.dosage),
+      sectionHtml("用法用量 (Dosage)", d.dosage),
       sectionHtml("使用禁忌 (CI)", d.ci, d.ci ? "alert-danger" : ""),
       sectionHtml("副作用 (AE)", d.ae),
       sectionHtml("注意事項 (Note)", d.note),
-      sectionHtml("調劑／給藥注意 (磨粉、避光、配伍)", d.dispensing_note),
+      sectionHtml("調劑／給藥注意", d.dispensing_note),
       links.length ? `<div class="detail-links">${links.join("")}</div>` : "",
-    ].join("");
+    ]
+      .filter(Boolean)
+      .join("");
+
+    el.modalBody.innerHTML = bodyHtml || '<p class="empty-desc">無其他補充資料</p>';
 
     el.detailModal.classList.remove("hidden");
     el.btnCloseModal.focus();

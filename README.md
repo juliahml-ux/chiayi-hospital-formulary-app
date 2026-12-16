@@ -10,9 +10,13 @@
 - **一鍵轉檔腳本**：執行 `python scripts/parse_formulary.py` 即可由新版 `.docx` 重新產出 `output/formulary.json` 與 `output/formulary.csv`（688 筆品項）。
 
 ## 目錄結構
-- `index.html`、`css/style.css`、`js/config.js`、`js/app.js`：RWD 網頁應用程式。
+- `index.html`、`css/style.css`、`js/config.js`、`js/app.js`：院內處方集 RWD 網頁應用程式。
+- `nhi.html`、`css/nhi.css`、`js/config_nhi.js`、`js/app_nhi.js`：獨立之**處方集健保版** RWD 網頁（不覆蓋原版資料）。
+- `css/edition-switch.css`：院內版／健保版共用頁首置中與雙版本切換列樣式。
 - `scripts/parse_formulary.py`：處方集 `.docx` 轉檔腳本。
-- `output/formulary.json`、`output/formulary.csv`：解析後之標準 JSON 與 Google Sheets 匯入用 CSV。
+- `scripts/enrich_nhi.py`：健保署開放資料（`A21030000I-E41001-001`／`INAE3000S01`）比對融合腳本。
+- `output/formulary.json`、`output/formulary.csv`、`output/formulary_data.js`：原版處方集資料。
+- `output/formulary_nhi.json`、`output/formulary_nhi.csv`、`output/formulary_nhi_data.js`：處方集健保版資料（含中文名、健保價、健保碼與給付規定章節連結）。
 - `AGENTS.md`、`ANTIGRAVITY.md`、`handoff.md`、`rdq/`：專案規範、工作區入口、交接進度與已確認之 RDQ 規格卡。
 
 ## 開發歷史／Changelog
@@ -23,3 +27,7 @@
   - 頁首新增置中放大 QR Code（採用整數倍像素繪製無缺口，固定指向 `https://chiayi-formulary.netlify.app/`，支援點擊放大／複製連結／下載圖片）與自動偵測維護更新日期，移除開發用「資料源」按鈕並隱藏尚無資料之「高警訊」「狹窄治療」篩選鈕。
   - 詳細頁新增孕婦分級 PLLR 提醒，頁尾新增嘉義醫院藥劑科聯絡分機（2052~3、2056）。
   - 部署至 Netlify 公開上線（`https://chiayi-formulary.netlify.app`），實機驗證 HTTP 200 與 QR Code 掃描正常。
+- **2026-12-17（新增獨立「處方集健保版」與雙版本介面精簡）**：
+  - 新增 [`scripts/enrich_nhi.py`](scripts/enrich_nhi.py) 介接健保署用藥品項開放資料（對應 `INAE3000S01`），採嚴格比對規則產出獨立資料檔 `output/formulary_nhi.*`（有健保價 595 筆、支付價 0 元 18 筆、查無健保品項／自費 74 筆、附給付規定章節 297 筆；0 元品項一律不顯示給付規定）。
+  - 新增獨立網頁 [`nhi.html`](nhi.html)（`https://chiayi-formulary.netlify.app/nhi.html`），於藥品名旁顯示健保中文名，並可於詳細視窗查閱健保碼、健保給付規定 PDF 直達連結與藥商。
+  - 頁首新增雙版本互相切換列（[`css/edition-switch.css`](css/edition-switch.css)）與置中 QR Code，並統一院內版與健保版卡片／詳細視窗的無重複簡潔顯示規則（第一頁僅呈現 8 項核心資訊，點入詳細視窗標題顯示商品名且不重複第一頁欄位）。

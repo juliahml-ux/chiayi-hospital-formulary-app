@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>衛生福利部嘉義醫院｜院內處方集查詢系統</title>
   <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/edition-switch.css" />
 </head>
 <body>
   <header class="app-header">
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-badge" aria-hidden="true">Rx</div>
         <div>
           <h1 class="brand-title">衛生福利部嘉義醫院處方集</h1>
-          <p class="brand-sub">MOHW Chiayi Hospital Formulary · 醫護藥專用查詢</p>
+          <p class="brand-sub">MOHW Chiayi Hospital Formulary</p>
         </div>
       </div>
 
@@ -33,6 +33,12 @@
         </button>
       </div>
     </div>
+    <nav class="edition-switch" aria-label="切換處方集版本">
+      <div class="edition-switch-inner">
+        <a class="edition-tab active" href="index.html" aria-current="page">📄 院內處方集</a>
+        <a class="edition-tab" href="nhi.html">🏥 處方集健保版</a>
+      </div>
+    </nav>
   </header>
 
   <main class="container">
@@ -59,8 +65,8 @@
 
         <div class="chip-group" role="group" aria-label="特殊條件快速篩選">
           <button class="filter-chip active" data-filter="all" type="button">全部</button>
-          <button class="filter-chip chip-hepatic" data-filter="hepatic" type="button">[肝] 肝調整</button>
-          <button class="filter-chip chip-renal" data-filter="renal" type="button">[腎] 腎調整</button>
+          <button class="filter-chip chip-hepatic" data-filter="hepatic" type="button">肝調節</button>
+          <button class="filter-chip chip-renal" data-filter="renal" type="button">腎調節</button>
           <button class="filter-chip chip-ham hidden" data-filter="ham" type="button">高警訊</button>
           <button class="filter-chip chip-nti hidden" data-filter="nti" type="button">狹窄治療</button>
         </div>
@@ -68,7 +74,7 @@
 
       <div class="result-meta">
         <span id="resultCount">計算中...</span>
-        <span class="meta-hint">點擊任一藥品卡片可檢視完整劑量、禁忌、副作用與臨床提醒</span>
+        <span class="meta-hint">點擊卡片查閱用法用量、禁忌、副作用與藥理分類</span>
       </div>
     </section>
 
@@ -86,7 +92,6 @@
     <div class="modal-card">
       <div class="modal-header">
         <div>
-          <div id="modalBadges" class="badges-row"></div>
           <h2 id="modalTitle" class="modal-title"></h2>
           <p id="modalSubtitle" class="modal-subtitle"></p>
         </div>

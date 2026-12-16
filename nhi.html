@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>衛生福利部嘉義醫院｜處方集健保版</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/edition-switch.css" />
+  <link rel="stylesheet" href="css/nhi.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div>
+          <h1 class="brand-title">
+            衛生福利部嘉義醫院處方集
+            <span class="nhi-edition-pill">健保版</span>
+          </h1>
+          <p class="brand-sub">MOHW Chiayi Hospital Formulary</p>
+        </div>
+      </div>
+
+      <div class="header-center">
+        <button id="btnQrCode" class="qr-mini-btn" type="button" aria-label="點擊放大 QR Code 供掃描" title="點擊放大 QR Code 供掃描">
+          <span id="qrMiniBox" class="qr-mini-box"></span>
+        </button>
+      </div>
+
+      <div class="header-actions">
+        <a
+          class="nhi-portal-btn"
+          href="https://info.nhi.gov.tw/INAE3000/INAE3000S01"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="開啟健保署健保用藥品項網路查詢服務"
+        >
+          🏥 健保署查詢
+        </a>
+        <div id="lastUpdatedBadge" class="update-badge" title="健保資料同步更新日期">
+          <span>更新：</span>
+          <strong id="lastUpdatedText">2026-12-16</strong>
+        </div>
+        <button id="btnTheme" class="icon-btn" type="button" aria-label="切換深色模式" title="切換夜間深色模式">
+          🌙 深色
+        </button>
+      </div>
+    </div>
+    <nav class="edition-switch" aria-label="切換處方集版本">
+      <div class="edition-switch-inner">
+        <a class="edition-tab" href="index.html">📄 院內處方集</a>
+        <a class="edition-tab active" href="nhi.html" aria-current="page">🏥 處方集健保版</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="search-panel" aria-label="搜尋與篩選">
+      <div class="search-box-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input
+          id="searchInput"
+          type="search"
+          class="search-input"
+          placeholder="搜尋商品名、中文名、學名、院內碼、健保碼、給付規定章節、ATC 碼..."
+          autocomplete="off"
+        />
+        <button id="btnClearSearch" class="clear-btn hidden" type="button" aria-label="清除搜尋">✕</button>
+      </div>
+
+      <div class="filters-row">
+        <div class="select-wrap">
+          <label for="groupSelect" class="sr-only">藥理分類</label>
+          <select id="groupSelect" class="group-select">
+            <option value="">全部藥理大類 (ATC)</option>
+          </select>
+        </div>
+
+        <div class="chip-group" role="group" aria-label="特殊條件快速篩選">
+          <button class="filter-chip active" data-filter="all" type="button">全部</button>
+          <button class="filter-chip chip-nhi-paid" data-filter="nhi_paid" type="button">有健保價</button>
+          <button class="filter-chip chip-nhi-rule" data-filter="nhi_rule" type="button">有給付規定</button>
+          <button class="filter-chip chip-nhi-none" data-filter="nhi_unmatched" type="button">自費</button>
+          <button class="filter-chip chip-hepatic" data-filter="hepatic" type="button">肝調節</button>
+          <button class="filter-chip chip-renal" data-filter="renal" type="button">腎調節</button>
+        </div>
+      </div>
+
+      <div class="result-meta">
+        <span id="resultCount">計算中...</span>
+        <span class="meta-hint">點擊卡片查閱用法用量、禁忌、副作用與健保給付規定</span>
+      </div>
+    </section>
+
+    <section id="drugGrid" class="drug-grid" aria-live="polite"></section>
+
+    <div id="emptyState" class="empty-state hidden">
+      <p class="empty-title">找不到符合條件的藥品</p>
+      <p class="empty-desc">請嘗試縮短關鍵字、改用中文名、健保代碼或院內代碼，或清除分類篩選。</p>
+      <button id="btnResetFilters" class="primary-btn" type="button">重設所有篩選</button>
+    </div>
+  </main>
+
+  <!-- 藥品詳細資料 Modal -->
+  <div id="detailModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="modalTitle" class="modal-title"></h2>
+          <p id="modalSubtitle" class="modal-subtitle"></p>
+        </div>
+        <button id="btnCloseModal" class="close-btn" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- QR Code 分享 Modal -->
+  <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-card modal-card-sm">
+      <div class="modal-header">
+        <div>
+          <h2 id="qrModalTitle" class="modal-title">處方集健保版 QR Code</h2>
+          <p class="modal-subtitle">使用手機或平板相機掃描即可快速開啟「處方集健保版」</p>
+        </div>
+        <button id="btnCloseQr" class="close-btn" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="qr-preview-wrap">
+          <div id="qrCodeBox" class="qr-code-box" aria-label="處方集健保版 QR Code"></div>
+        </div>
+        <div class="modal-actions modal-actions-center">
+          <button id="btnCopyQrUrl" class="secondary-btn" type="button">複製連結</button>
+          <button id="btnDownloadQr" class="primary-btn" type="button">下載 QR Code</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    <p>本「處方集健保版」由衛生福利部嘉義醫院藥劑科編修維護，健保支付價與給付規定介接自衛生福利部中央健康保險署（INAE3000S01）。</p>
+    <p>感謝您的協助（藥劑科分機：2052~3、2056） · 健保價格與規定以健保署最新公告為準，實際用藥請依最新仿單與病人狀況評估。</p>
+  </footer>
+
+  <script src="output/formulary_nhi_data.js"></script>
+  <script src="js/qrcode.min.js"></script>
+  <script src="js/config_nhi.js"></script>
+  <script src="js/app_nhi.js"></script>
+</body>
+</html>
