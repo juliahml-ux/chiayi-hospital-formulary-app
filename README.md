@@ -31,3 +31,6 @@
   - 新增 [`scripts/enrich_nhi.py`](scripts/enrich_nhi.py) 介接健保署用藥品項開放資料（對應 `INAE3000S01`），採嚴格比對規則產出獨立資料檔 `output/formulary_nhi.*`（有健保價 595 筆、支付價 0 元 18 筆、查無健保品項／自費 74 筆、附給付規定章節 297 筆；0 元品項一律不顯示給付規定）。
   - 新增獨立網頁 [`nhi.html`](nhi.html)（`https://chiayi-formulary.netlify.app/nhi.html`），於藥品名旁顯示健保中文名，並可於詳細視窗查閱健保碼、健保給付規定 PDF 直達連結與藥商。
   - 頁首新增雙版本互相切換列（[`css/edition-switch.css`](css/edition-switch.css)）與置中 QR Code，並統一院內版與健保版卡片／詳細視窗的無重複簡潔顯示規則（第一頁僅呈現 8 項核心資訊，點入詳細視窗標題顯示商品名且不重複第一頁欄位）。
+- **2026-12-17（11504 會後總品項表資料分析與清洗核對）**：
+  - 完成新版 [`1150504衛生福利部嘉義醫院處方集.docx`] 體檢（偵測 9 筆勘誤更新與 `Engerix-B` 等檢查項），並以 `115年院內藥品總品項表(11504會後更新).xlsx` 為基準完成交叉比對。
+  - 產出差異分析報告 [`output/diff_report_11504_vs_docx.md`](output/diff_report_11504_vs_docx.md) 與供藥師填寫確認之 [`output/11504資料清洗核對表.xlsx`](output/11504資料清洗核對表.xlsx)（包含 12 筆 `B-` 臨購代碼待補、33 組疑似換碼、595 筆共同代碼之健保碼比對 155 筆差異明細），並記錄 `Tecentriq`、`Sulfin` 已確認停用刪除（尚未改寫正式處方集資料）。
