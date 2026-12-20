@@ -1,8 +1,8 @@
 {
   "meta": {
-    "source": "1150504衛生福利部嘉義醫院處方集.docx",
-    "generated_at": "2026-12-13 18:58:31",
-    "total_count": 687
+    "source": "嘉義醫院處方集更新_1151220_final.docx",
+    "generated_at": "2026-12-20 15:08:22",
+    "total_count": 684
   },
   "items": [
     {
@@ -630,8 +630,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "MOSO05",
-      "brand_name": "Weymosa",
+      "code": "MOSO08",
+      "brand_name": "Mosa",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "1. ALIMENTARY TRACT AND METABOLISM",
@@ -846,8 +846,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "SENO01",
-      "brand_name": "Through",
+      "code": "SENO00",
+      "brand_name": "Sennapur",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "1. ALIMENTARY TRACT AND METABOLISM",
@@ -1014,7 +1014,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "NYSO01",
+      "code": "NYSO00",
       "brand_name": "Nystatin",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -1038,7 +1038,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-VO11",
+      "code": "VANO00",
       "brand_name": "Vancover",
       "hepatic_adjust": false,
       "renal_adjust": true,
@@ -1310,7 +1310,7 @@
       "atc_group_2": "A08. ANTIOBESITY PREPARATIONS, EXCL. DIET PRODUCTS",
       "atc_group_3": "",
       "sub_group": "Centrally acting antiobesity products",
-      "rx": "Bupropion  90mg + Naltrexone  /tab",
+      "rx": "Bupropion 90mg + Naltrexone 8mg/tab",
       "dosage": "Initial: One tab qd in the morning for 1 week; increase as tolerated in weekly intervals: 1 tab bid for 1 week; then 2 tab in the morning and 1 tab in the evening for 1 week; and then 2 tab bid (maximum dose: 4 tab/day)",
       "ci": "hypersensitivity to prduct; concomitant use of other bupropion-containing products or MAOIs or linezolid or IV methylene blue, chronic opioid, opiate agonist use; cute opioid withdrawal; uncontrolled hypertension; seizure disorder or a history of seizures; bulimia or anorexia nervosa;",
       "ae": "constipation, nausea, vomiting, headache, insomnia, sleep disturbance",
@@ -1341,30 +1341,6 @@
       "note": "",
       "category": "C",
       "atc_code": "A09AA02",
-      "chinese_name": "",
-      "indication": "",
-      "high_alert": "",
-      "nti": "",
-      "dispensing_note": "",
-      "image_url": "",
-      "leaflet_url": ""
-    },
-    {
-      "code": "RI-I04 / RI-I99",
-      "brand_name": "Actrapid 單位vial; 單位iu",
-      "hepatic_adjust": false,
-      "renal_adjust": true,
-      "atc_group_1": "1. ALIMENTARY TRACT AND METABOLISM",
-      "atc_group_2": "A10. DRUGS USED IN DIABETES",
-      "atc_group_3": "A. INSULINS AND ANALOGUES",
-      "sub_group": "Insulins and analogues for injection, fast-acting",
-      "rx": "Human Monocomponent Insulin 100IU/ml, 10ml/vial",
-      "dosage": "SC, IM or IV, individualized 0.3-1 IU/kg/day",
-      "ci": "hypersensitivity to insulin or any of its excipients",
-      "ae": "hypoglycemia, lipodystrophy, anaphylaxis",
-      "note": "storage 2-8°C, protect from light.",
-      "category": "B",
-      "atc_code": "A10AB01",
       "chinese_name": "",
       "indication": "",
       "high_alert": "",
@@ -1406,7 +1382,7 @@
       "atc_group_2": "A10. DRUGS USED IN DIABETES",
       "atc_group_3": "A. INSULINS AND ANALOGUES",
       "sub_group": "Insulins and analogues for injection, intermediate- or long-acting combined with fast-acting",
-      "rx": "70% Insulin Degludec  + 30% Insulin aspart 300U/3ml/penfill",
+      "rx": "30% soluble insulin aspart（速效）＋ 70% protamine-crystallised insulin aspart 300U/3ml/penfill",
       "dosage": "SC, individualized 0.5-1 U/kg/day; with OHA: initially 0.2U/kg/day",
       "ci": "hypersensitivity to insulin aspart",
       "ae": "hypoglycemia, lipodystrophy, anaphylaxis, edema, weight gain",
@@ -1614,8 +1590,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "LINO06",
-      "brand_name": "Trajenta Duo",
+      "code": "B-LO19",
+      "brand_name": "Linagliptin/Metformin Sandoz",
       "hepatic_adjust": false,
       "renal_adjust": true,
       "atc_group_1": "1. ALIMENTARY TRACT AND METABOLISM",
@@ -2047,7 +2023,7 @@
     },
     {
       "code": "B-MI14",
-      "brand_name": "Mounjaro keikpen 5mg",
+      "brand_name": "Mounjaro KwikPen 5mg",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "1. ALIMENTARY TRACT AND METABOLISM",
@@ -2071,14 +2047,14 @@
     },
     {
       "code": "B-MI15",
-      "brand_name": "Mounjaro keikpen 10mg",
+      "brand_name": "Mounjaro KwikPen 10mg",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "1. ALIMENTARY TRACT AND METABOLISM",
       "atc_group_2": "A10. DRUGS USED IN DIABETES",
       "atc_group_3": "B. BLOOD GLUCOSE LOWERING DRUGS, EXCL. INSULINS",
       "sub_group": "Other blood glucose lowering drugs, excl. insulins",
-      "rx": "Tirzepatide  5mg/0.6mL/pen",
+      "rx": "Tirzepatide  10mg/0.6mL/pen",
       "dosage": "Initial, 2.5mg SC QW for 4 weeks, then increase to 5mg SC QW; may increase dosage in 2.5-mg increments (once weekly) after at least 4 weeks on the current dose to a maintenance dosage of 5 mg, 10 mg, or 15 mg once weekly; MAX, 15 mg SC QW",
       "ci": "personal or family history of medullary thyroid carcinoma (MTC) or in patients with Multiple Endocrine Neoplasia syndrome type 2 (MEN 2); known serious hypersensitivity to tirzepatide or any component of the product",
       "ae": "abdominal pain, constipation, decrease in appetite, diarrhea, indigestion, nausea, vomiting",
@@ -2190,8 +2166,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "VCBI02",
-      "brand_name": "Bilcinin",
+      "code": "VCBI03",
+      "brand_name": "C-B Complex",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "1. ALIMENTARY TRACT AND METABOLISM",
@@ -2982,7 +2958,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "ALBI07",
+      "code": "ALBI26",
       "brand_name": "Human Albumin (TBSF)",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -3150,8 +3126,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "G05I06",
-      "brand_name": "Dextrose 5% 500ml",
+      "code": "G05I25",
+      "brand_name": "Dextrose 5% 500ml (塑膠瓶)",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "2. BLOOD AND BLOOD FORMING ORGANS",
@@ -3342,7 +3318,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "MANI05",
+      "code": "B-MI17",
       "brand_name": "Mannitol",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -3366,7 +3342,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "N09E05",
+      "code": "B-NE01",
       "brand_name": "N.S. irrigation",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -3486,8 +3462,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "N3-I02",
-      "brand_name": "Sodium Chloride 3%",
+      "code": "N3-I00",
+      "brand_name": "3% Sodium Chloride",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "2. BLOOD AND BLOOD FORMING ORGANS",
@@ -4350,7 +4326,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-KO05",
+      "code": "FINO07",
       "brand_name": "Kerendia",
       "hepatic_adjust": false,
       "renal_adjust": true,
@@ -5094,8 +5070,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "IRBO07",
-      "brand_name": "Zydus Irbesartan",
+      "code": "IRBO02",
+      "brand_name": "Irbetan 150",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "3. CARDIOVASCULAR SYSTEM",
@@ -5334,8 +5310,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "ATOO43",
-      "brand_name": "Tulip",
+      "code": "ATOO47",
+      "brand_name": "Atotin 20",
       "hepatic_adjust": true,
       "renal_adjust": false,
       "atc_group_1": "3. CARDIOVASCULAR SYSTEM",
@@ -5502,7 +5478,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-TO13",
+      "code": "TONO03",
       "brand_name": "Tonvasca",
       "hepatic_adjust": true,
       "renal_adjust": false,
@@ -5707,7 +5683,7 @@
       "ci": "",
       "ae": "",
       "note": "",
-      "category": "Unkown",
+      "category": "Unknown",
       "atc_code": "D02AE01",
       "chinese_name": "",
       "indication": "",
@@ -5838,7 +5814,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "SPEE01",
+      "code": "B-SE23",
       "brand_name": "Spersin Oint.",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -6102,8 +6078,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "SABE00",
-      "brand_name": "Sabina",
+      "code": "SABE01",
+      "brand_name": "A.D.E cream 30gm",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "4. DERMATOLOGICALS",
@@ -6390,8 +6366,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "PARO05",
-      "brand_name": "Syntocriptine",
+      "code": "BROO31",
+      "brand_name": "Demil",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "5. GENITO URINARY SYSTEM AND SEX HORMONES",
@@ -6414,7 +6390,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "GVWO00",
+      "code": "GVEO00",
       "brand_name": "Gveza 3/0.03",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -6966,7 +6942,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "TADO01",
+      "code": "TADO14",
       "brand_name": "Cialis",
       "hepatic_adjust": true,
       "renal_adjust": true,
@@ -7446,8 +7422,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "METO22",
-      "brand_name": "Methimazole",
+      "code": "METO20",
+      "brand_name": "Thimazol",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "6. SYSTEMIC HORMONAL PREPARATIONS, EXCL. SEX HORMONES AND INSULINS",
@@ -7987,7 +7963,7 @@
       "ci": "hypersensitivity to cephalosporins",
       "ae": "skin rash, urticaria, phlebitis,acute renal insufficiency,liver dysfunction,shock",
       "note": "",
-      "category": "unkown",
+      "category": "Unknown",
       "atc_code": "J01DD91",
       "chinese_name": "",
       "indication": "",
@@ -8430,8 +8406,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "VANI09",
-      "brand_name": "Vanlyo",
+      "code": "VANI02",
+      "brand_name": "Vanco",
       "hepatic_adjust": false,
       "renal_adjust": true,
       "atc_group_1": "7. ANTIINFECTIVES FOR SYSTEMIC USE",
@@ -8670,8 +8646,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "VORO01",
-      "brand_name": "Voriconazole",
+      "code": "VORO03",
+      "brand_name": "Vaway",
       "hepatic_adjust": true,
       "renal_adjust": false,
       "atc_group_1": "7. ANTIINFECTIVES FOR SYSTEMIC USE",
@@ -8982,8 +8958,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "OSEO00 / B-TO01",
-      "brand_name": "Tamiflu 自費公費",
+      "code": "OSEO03",
+      "brand_name": "Tamiflu 自費",
       "hepatic_adjust": false,
       "renal_adjust": true,
       "atc_group_1": "7. ANTIINFECTIVES FOR SYSTEMIC USE",
@@ -9342,7 +9318,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-TI15",
+      "code": "TT-I00",
       "brand_name": "Adsorbed Tetanus Vaccine B.P. 0.5ml",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -9366,8 +9342,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-VI07",
-      "brand_name": "Vaxigrip (巴斯德流感疫苗) 自費",
+      "code": "B-FI16",
+      "brand_name": "Fluarix Trivalent Influenza Vaccine 自費",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "7. ANTIINFECTIVES FOR SYSTEMIC USE",
@@ -9390,8 +9366,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-EI04 / HBVI99",
-      "brand_name": "Engerix-B 自費員工自費[BATI22/23/24]公費",
+      "code": "HBVI01",
+      "brand_name": "Engerix-B 自費；員工自費",
       "hepatic_adjust": false,
       "renal_adjust": true,
       "atc_group_1": "7. ANTIINFECTIVES FOR SYSTEMIC USE",
@@ -9414,8 +9390,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-MI16 / MMRI99",
-      "brand_name": "M-M-R II 自費員工自費[BATI13/14/15]小兒公費",
+      "code": "B-MI18",
+      "brand_name": "M-M-R II(喜美德) 自費；員工自費",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "7. ANTIINFECTIVES FOR SYSTEMIC USE",
@@ -9462,7 +9438,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "VARI01",
+      "code": "B-VI26",
       "brand_name": "Varivax",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -9837,30 +9813,6 @@
       "note": "",
       "category": "D",
       "atc_code": "L01FD02 (L01XC13)",
-      "chinese_name": "",
-      "indication": "",
-      "high_alert": "",
-      "nti": "",
-      "dispensing_note": "",
-      "image_url": "",
-      "leaflet_url": ""
-    },
-    {
-      "code": "",
-      "brand_name": "Tecentriq",
-      "hepatic_adjust": false,
-      "renal_adjust": false,
-      "atc_group_1": "8. ANTINEOPLASTIC AND IMMUNOMODULATING AGENTS",
-      "atc_group_2": "L01. ANTINEOPLASTIC AGENTS",
-      "atc_group_3": "F. MONOCLONAL ANTIBODIES AND ANTIBODY DRUG CONJUGATES",
-      "sub_group": "PD-1/PD-L1 (Programmed cell death protein 1/death ligand 1) inhibitors",
-      "rx": "Atezolizumab 60mg/ml 20ml/vial",
-      "dosage": "1200 mg IV q3w infused over 60 minutes; if the first infusion is tolerated, all subsequent infusions may be delivered over 30 minutes; continue until disease progression or unacceptable toxicity",
-      "ci": "",
-      "ae": "fatigue, decrease in appetite, diarrhea and nausea",
-      "note": "",
-      "category": "D",
-      "atc_code": "L01FF05 (L01XC32)",
       "chinese_name": "",
       "indication": "",
       "high_alert": "",
@@ -10542,8 +10494,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "VIAO27",
-      "brand_name": "Glusamin",
+      "code": "VIAO32",
+      "brand_name": "Caseal",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "9. MUSCULO-SKELETAL SYSTEM",
@@ -10555,7 +10507,7 @@
       "ci": "",
       "ae": "peripheral edema, erythema, constipation, diarrhea, indigestion, nausea",
       "note": "",
-      "category": "N/A, unkown",
+      "category": "N/A, Unknown",
       "atc_code": "M01AX05",
       "chinese_name": "",
       "indication": "",
@@ -10638,7 +10590,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-RI02",
+      "code": "SUCI01",
       "brand_name": "Relaxin",
       "hepatic_adjust": true,
       "renal_adjust": false,
@@ -10869,30 +10821,6 @@
       "note": "",
       "category": "C",
       "atc_code": "M04AA03",
-      "chinese_name": "",
-      "indication": "",
-      "high_alert": "",
-      "nti": "",
-      "dispensing_note": "",
-      "image_url": "",
-      "leaflet_url": ""
-    },
-    {
-      "code": "",
-      "brand_name": "Sulfin",
-      "hepatic_adjust": false,
-      "renal_adjust": true,
-      "atc_group_1": "9. MUSCULO-SKELETAL SYSTEM",
-      "atc_group_2": "M04. ANTIGOUT PREPARATIONS",
-      "atc_group_3": "A. ANTIGOUT PREPARATIONS",
-      "sub_group": "Preparations increasing uric acid excretion",
-      "rx": "Sulfinpyrazone  100mg/tab",
-      "dosage": "Usual initial oral dose is 200 to 400 milligrams daily in two divided doses with meals or at bedtime with milk. Increase dose gradually over a 1-week period titrating to desired urate blood levels to 400 to 800 milligrams/day (Max dose: 800 mg/day)",
-      "ci": "acute attack of gout, peptic ulcer or symptoms of gastrointestinal inflammation or ulceration, history of renal or uric acid calculi, or urate nephropathy, radiation therapy for malignancy, cancer chemotherapy with rapid cytolytic agents, hypersensitivity to aspirin, oxyphenbutazone, phenylbutazone or other pyrazoles, blood dyscrasias",
-      "ae": "skin rash, stomach pains, nausea, vomiting, and exacerbation of ulcers, granulocytopenia, urolithiasis",
-      "note": "",
-      "category": "B",
-      "atc_code": "M04AB02",
       "chinese_name": "",
       "indication": "",
       "high_alert": "",
@@ -11214,7 +11142,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-KI08",
+      "code": "KETI02",
       "brand_name": "Ketalar",
       "hepatic_adjust": true,
       "renal_adjust": false,
@@ -11238,7 +11166,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "DIPI04",
+      "code": "PRPI02",
       "brand_name": "Fresofol 1%",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -12294,8 +12222,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "PRAO05",
-      "brand_name": "Mirapex",
+      "code": "PRAO25",
+      "brand_name": "Mirapex PR 1.5",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "10. NERVOUS SYSTEM",
@@ -12510,8 +12438,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "FLUO13",
-      "brand_name": "Fluanxol",
+      "code": "FLUO54",
+      "brand_name": "Pentixol",
       "hepatic_adjust": true,
       "renal_adjust": false,
       "atc_group_1": "10. NERVOUS SYSTEM",
@@ -12870,7 +12798,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-OI09",
+      "code": "RISI03",
       "brand_name": "Okedi",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -13038,8 +12966,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "PALI00",
-      "brand_name": "Invega Sustenna 150",
+      "code": "PALI08",
+      "brand_name": "Symvaga 150",
       "hepatic_adjust": true,
       "renal_adjust": true,
       "atc_group_1": "10. NERVOUS SYSTEM",
@@ -13470,7 +13398,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-BI16",
+      "code": "REMI00",
       "brand_name": "Byfavo",
       "hepatic_adjust": true,
       "renal_adjust": false,
@@ -13614,7 +13542,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-DO15",
+      "code": "LEMO01",
       "brand_name": "Dayvigo",
       "hepatic_adjust": true,
       "renal_adjust": false,
@@ -13734,7 +13662,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "LOVO04",
+      "code": "LUVO06",
       "brand_name": "Lote",
       "hepatic_adjust": true,
       "renal_adjust": false,
@@ -14142,7 +14070,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "EXEE01",
+      "code": "EXEO01",
       "brand_name": "Exelon 3",
       "hepatic_adjust": true,
       "renal_adjust": false,
@@ -14190,8 +14118,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "MEMO03",
-      "brand_name": "Evy",
+      "code": "MEMO01",
+      "brand_name": "Witgen",
       "hepatic_adjust": false,
       "renal_adjust": true,
       "atc_group_1": "10. NERVOUS SYSTEM",
@@ -14550,7 +14478,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-PE06",
+      "code": "B-PE07",
       "brand_name": "Permethrin Cream",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -14670,7 +14598,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-DE07",
+      "code": "AZEE09",
       "brand_name": "Dufanas",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -14766,7 +14694,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "FENE03",
+      "code": "B-BE16",
       "brand_name": "Berotec",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -14814,8 +14742,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "FLUE16",
-      "brand_name": "Seretide 250 Evohaler",
+      "code": "SERE05",
+      "brand_name": "Seroflo 250",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "12. RESPIRATORY SYSTEM",
@@ -15222,7 +15150,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "XOLI00",
+      "code": "XOLI01",
       "brand_name": "Xolair",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -15342,8 +15270,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "ACEO24",
-      "brand_name": "Actein effervescent granules",
+      "code": "FLUO88",
+      "brand_name": "Actein Effervescent 1200",
       "hepatic_adjust": false,
       "renal_adjust": false,
       "atc_group_1": "12. RESPIRATORY SYSTEM",
@@ -15678,8 +15606,8 @@
       "leaflet_url": ""
     },
     {
-      "code": "DESO00",
-      "brand_name": "Denosin",
+      "code": "DESO04",
+      "brand_name": "Desora",
       "hepatic_adjust": true,
       "renal_adjust": true,
       "atc_group_1": "12. RESPIRATORY SYSTEM",
@@ -15702,7 +15630,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-BO14",
+      "code": "BILO01",
       "brand_name": "Bistin",
       "hepatic_adjust": false,
       "renal_adjust": false,
@@ -16278,7 +16206,7 @@
       "leaflet_url": ""
     },
     {
-      "code": "B-LO15",
+      "code": "LANO22",
       "brand_name": "Lanclean Chewable Tablet",
       "hepatic_adjust": false,
       "renal_adjust": false,

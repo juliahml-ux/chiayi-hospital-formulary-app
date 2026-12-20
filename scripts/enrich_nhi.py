@@ -209,6 +209,35 @@ def match_item(item: dict, active_rows: list[dict], en_index: dict, atc_index: d
     return best_row
 
 
+# C 肝全口服新藥：許可證健保碼 -> 實際申報專案碼（取給付價與給付規定 PDF）
+HCV_PROJECT_MAP = {
+    "BC27547100": "HCVDAA0015",  # Epclusa 宜譜莎 膜衣錠
+    "BC27323100": "HCVDAA0012",  # Maviret 艾百樂膜衣錠100毫克/40毫克
+    "BC27915100": "HCVDAA0017",  # Vosevi 沃士維膜衣錠
+}
+
+
+def load_excel_nhi_map(xlsx_path: str, sheet_name: str = "1151220清洗更正版") -> dict[str, str]:
+    """讀取清洗定案之 Excel 工作表，建立 {院內碼: 核定健保碼/標記} 對照表。"""
+    import openpyxl
+    wb = openpyxl.load_workbook(xlsx_path, read_only=True, data_only=True)
+    ws = wb[sheet_name]
+    mapping: dict[str, str] = {}
+    for r in ws.iter_rows(min_row=5, values_only=True):
+        if not r or (r[0] is not None and not isinstance(r[0], (int, float))):
+            continue
+        raw_code = str(r[2] or "").strip().upper()
+        if not raw_code or raw_code == "B-":
+            continue
+        raw_nhi = str(r[10] or "").strip()
+        for part in raw_code.replace("，", "/").replace(",", "/").split("/"):
+            p = part.strip().upper()
+            if p:
+                mapping[p] = raw_nhi
+    wb.close()
+    return mapping
+
+
 def download_nhi_csv(dest_path: str):
     print(f"Downloading NHI dataset from {NHI_DATASET_URL} ...")
     req = urllib.request.Request(NHI_DATASET_URL, headers={"User-Agent": "Mozilla/5.0"})
@@ -225,6 +254,8 @@ def main():
     parser = argparse.ArgumentParser(description="Enrich formulary with NHI price, Chinese name, and rules.")
     parser.add_argument("--nhi-csv", default="", help="Path to local NHI CSV (optional; downloads if omitted)")
     parser.add_argument("--input-json", default="output/formulary.json", help="Input formulary JSON path")
+    parser.add_argument("--excel-nhi-map", default="", help="Optional Excel path containing '1151220清洗更正版' verified NHI codes")
+    parser.add_argument("--excel-sheet", default="1151220清洗更正版", help="Worksheet name for verified NHI codes")
     args = parser.parse_args()
 
     with open(args.input_json, encoding="utf-8") as f:
@@ -245,15 +276,71 @@ def main():
     active_rows = load_latest_nhi_records(csv_path)
     print(f"Active NHI records: {len(active_rows):,}")
     en_index, atc_index = build_indices(active_rows)
+    by_nhi_code = {r["藥品代號"].strip().upper(): r for r in active_rows}
+
+    excel_map = {}
+    if args.excel_nhi_map and os.path.exists(args.excel_nhi_map):
+        excel_map = load_excel_nhi_map(args.excel_nhi_map, args.excel_sheet)
+        print(f"Loaded {len(excel_map):,} verified Excel code mappings from '{args.excel_sheet}'.")
 
     enriched_items = []
-    stats = {"matched_paid": 0, "matched_zero": 0, "unmatched": 0, "with_rule": 0}
+    stats = {"matched_paid": 0, "matched_zero": 0, "unmatched": 0, "hpa_subsidy": 0, "with_rule": 0, "via_excel": 0, "via_brand": 0}
+
+    def clear_nhi(out_obj, status="unmatched"):
+        out_obj["nhi_code"] = ""
+        out_obj["nhi_en_name"] = ""
+        out_obj["nhi_price"] = ""
+        out_obj["nhi_rule_section"] = ""
+        out_obj["nhi_rule_url"] = ""
+        out_obj["nhi_manufacturer"] = ""
+        out_obj["nhi_effective_range"] = ""
+        out_obj["nhi_match_status"] = status
 
     for item in items:
         out = dict(item)
-        m = match_item(item, active_rows, en_index, atc_index)
+        code_parts = [p.strip().upper() for p in out.get("code", "").split("/") if p.strip()]
+        excel_hit = None
+        for p in code_parts:
+            if p in excel_map:
+                excel_hit = excel_map[p]
+                break
+
+        m = None
+        override_cn = ""
+        if excel_hit is not None:
+            xh = excel_hit.strip()
+            if "國健署補助" in xh:
+                clear_nhi(out, "hpa_subsidy")
+                stats["hpa_subsidy"] += 1
+                enriched_items.append(out)
+                continue
+            if not xh or any(k in xh for k in ("勞務", "自費", "待補", "公費", "特材")):
+                clear_nhi(out, "unmatched")
+                stats["unmatched"] += 1
+                enriched_items.append(out)
+                continue
+            xhu = xh.upper()
+            if xhu in HCV_PROJECT_MAP:
+                orig_rec = by_nhi_code.get(xhu)
+                if orig_rec:
+                    override_cn = orig_rec["藥品中文名稱"].strip()
+                m = by_nhi_code.get(HCV_PROJECT_MAP[xhu])
+            else:
+                m = by_nhi_code.get(xhu)
+            if m:
+                stats["via_excel"] += 1
+            else:
+                clear_nhi(out, "unmatched")
+                stats["unmatched"] += 1
+                enriched_items.append(out)
+                continue
+        else:
+            m = match_item(item, active_rows, en_index, atc_index)
+            if m:
+                stats["via_brand"] += 1
+
         if m:
-            nhi_cn = m["藥品中文名稱"].strip()
+            nhi_cn = override_cn or m["藥品中文名稱"].strip()
             if not out.get("chinese_name"):
                 out["chinese_name"] = nhi_cn
             price_str = m["支付價"].strip()
@@ -284,14 +371,7 @@ def main():
             if rule_sec:
                 stats["with_rule"] += 1
         else:
-            out["nhi_code"] = ""
-            out["nhi_en_name"] = ""
-            out["nhi_price"] = ""
-            out["nhi_rule_section"] = ""
-            out["nhi_rule_url"] = ""
-            out["nhi_manufacturer"] = ""
-            out["nhi_effective_range"] = ""
-            out["nhi_match_status"] = "unmatched"
+            clear_nhi(out, "unmatched")
             stats["unmatched"] += 1
 
         enriched_items.append(out)

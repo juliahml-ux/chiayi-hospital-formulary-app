@@ -38,3 +38,8 @@
   - 搜尋框精簡為僅搜尋 **商品名、中文名、學名、院內碼、健保碼**（保留 ATC 下拉選單與「有給付規定」篩選按鈕）。
   - 將 `聯購價格11511.xlsx` 比對結果寫入 [`output/11504資料清洗核對表.xlsx`](output/11504資料清洗核對表.xlsx) 第 3 工作表第 16～18 欄（135 筆同 Excel 碼、1 筆同商品名碼、1 筆手填聯購碼、1 筆聯購無健保碼、17 筆查無院內碼；工作表 0、1、2 原填資料完整保留）。
   - 準備改用 **Cloudflare Pages**（連結私有 GitHub 自動部署，無平台浮動徽章），已將 `js/config_nhi.js` 之 `PUBLIC_URL` 更新為 `https://chiayi-formulary.pages.dev/`。
+- **2026-12-20（套用 1151220 清洗定案 684 筆、精準對接健保碼、Google Sheets 同步與改採 GitHub Pages）**：
+  - 依 `output/1151220待補與待刪品項核對表.xlsx` 確認結果刪除 `Actrapid`，套用其餘 **21 組**同成分換廠換碼（總計 **684 筆**、0 警告、0 重複碼）。
+  - 升級 [`scripts/parse_formulary.py`](scripts/parse_formulary.py)（支援 `--source`）與 [`scripts/enrich_nhi.py`](scripts/enrich_nhi.py)（支援 `--excel-nhi-map`，優先採用 `1151220清洗更正版` 核定健保碼，並內建 C 肝專案碼 `HCVDAA` 對應與國健署補助戒菸藥標記），重新產出 `output/formulary_nhi.*`（有健保價 **606 筆**、含給付規定 **296 筆**、其中 579 筆直連核定健保碼）。
+  - 於 [`js/app_nhi.js`](js/app_nhi.js) 與 [`js/config_nhi.js`](js/config_nhi.js) 補上 **Google Sheets 唯讀 CSV 即時同步 ＋ 4 層自動降級離線備援**（`localStorage` 快取／本地 JSON／內嵌 JS）。
+  - 拍板採 **GitHub Pages** 部署（`https://juliahml-ux.github.io/chiayi-hospital-formulary-app/`，免 Cloudflare、零平台徽章），已同步更新 `PUBLIC_URL`。

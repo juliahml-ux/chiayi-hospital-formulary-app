@@ -6,6 +6,7 @@
 2. output/formulary.csv   - UTF-8 BOM 格式，供匯入 Google Sheets 維護
 """
 
+import argparse
 import csv
 import json
 import re
@@ -264,17 +265,23 @@ def parse_formulary(docx_path: Path):
 
 
 def main():
-    if not SOURCE_DOCX.exists():
-        raise FileNotFoundError(f"找不到原始處方集檔案：{SOURCE_DOCX}")
+    parser = argparse.ArgumentParser(description="解析嘉義醫院處方集 (.docx) 為 JSON 與 CSV。")
+    parser.add_argument("--source", default=str(SOURCE_DOCX), help="來源處方集 .docx 路徑")
+    parser.add_argument("--write-js-fallback", action="store_true", help="是否同時產出 output/formulary_data.js")
+    args = parser.parse_args()
+
+    source_path = Path(args.source)
+    if not source_path.exists():
+        raise FileNotFoundError(f"找不到原始處方集檔案：{source_path}")
 
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    drugs, warnings = parse_formulary(SOURCE_DOCX)
+    drugs, warnings = parse_formulary(source_path)
 
     # 寫出 JSON
     json_path = OUTPUT_DIR / "formulary.json"
     payload = {
         "meta": {
-            "source": SOURCE_DOCX.name,
+            "source": source_path.name,
             "generated_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
             "total_count": len(drugs),
         },
@@ -283,12 +290,13 @@ def main():
     json_text = json.dumps(payload, ensure_ascii=False, indent=2)
     json_path.write_text(json_text, encoding="utf-8")
 
-    # 寫出 JS 內嵌備援檔（支援直接雙擊 index.html 以 file:// 離線開啟）
-    js_fallback_path = OUTPUT_DIR / "formulary_data.js"
-    js_fallback_path.write_text(
-        f"window.FORMULARY_FALLBACK_DATA = {json_text};\n",
-        encoding="utf-8",
-    )
+    # 僅於明確要求時寫出舊版 JS 內嵌備援檔
+    if args.write_js_fallback:
+        js_fallback_path = OUTPUT_DIR / "formulary_data.js"
+        js_fallback_path.write_text(
+            f"window.FORMULARY_FALLBACK_DATA = {json_text};\n",
+            encoding="utf-8",
+        )
 
     # 寫出 CSV (UTF-8 with BOM 方便 Excel / Google Sheets 直接匯入)
     csv_path = OUTPUT_DIR / "formulary.csv"

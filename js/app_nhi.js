@@ -1,5 +1,7 @@
 (() => {
   const CFG = window.FORMULARY_NHI_CONFIG || {};
+  const CACHE_KEY = "chiayi_formulary_nhi_cache_v1";
+  const SYNC_META_KEY = "chiayi_formulary_nhi_sync_meta_v1";
   const THEME_KEY = "chiayi_formulary_nhi_theme_v1";
   const PAGE_SIZE = 80;
 
@@ -91,6 +93,83 @@
     };
   }
 
+  /** RFC 4180 CSV 解析器（支援引號內逗號、跳脫雙引號與換行） */
+  function parseCsv(text) {
+    const clean = text.replace(/^\uFEFF/, "");
+    const rows = [];
+    let row = [];
+    let field = "";
+    let inQuotes = false;
+
+    for (let i = 0; i < clean.length; i++) {
+      const ch = clean[i];
+      const next = clean[i + 1];
+      if (inQuotes) {
+        if (ch === '"' && next === '"') {
+          field += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = false;
+        } else {
+          field += ch;
+        }
+      } else {
+        if (ch === '"') {
+          inQuotes = true;
+        } else if (ch === ",") {
+          row.push(field);
+          field = "";
+        } else if (ch === "\r" && next === "\n") {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+          i++;
+        } else if (ch === "\n" || ch === "\r") {
+          row.push(field);
+          rows.push(row);
+          row = [];
+          field = "";
+        } else {
+          field += ch;
+        }
+      }
+    }
+    if (field.length > 0 || row.length > 0) {
+      row.push(field);
+      rows.push(row);
+    }
+
+    if (rows.length < 2) return [];
+    const headers = rows[0].map((h) => h.trim());
+    return rows
+      .slice(1)
+      .filter((r) => r.some((cell) => cell.trim() !== ""))
+      .map((r) => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          obj[h] = r[idx] ?? "";
+        });
+        return normalizeItem(obj);
+      });
+  }
+
+  /** 簡易字串雜湊指紋，用於偵測 Google Sheets 內容是否異動 */
+  function hashContent(str) {
+    let h = 5381;
+    for (let i = 0; i < str.length; i++) {
+      h = ((h << 5) + h) ^ str.charCodeAt(i);
+    }
+    return (h >>> 0).toString(16);
+  }
+
+  function todayIso() {
+    const d = new Date();
+    const m = String(d.getMonth() + 1).padStart(2, "0");
+    const day = String(d.getDate()).padStart(2, "0");
+    return `${d.getFullYear()}-${m}-${day}`;
+  }
+
   async function fetchWithTimeout(url, timeoutMs) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), timeoutMs);
@@ -107,15 +186,74 @@
     const text =
       (CFG.LAST_UPDATED || "").trim() ||
       (meta && (meta.nhi_synced_at || meta.generated_at)) ||
-      "2026-12-16";
+      todayIso();
     if (el.lastUpdatedText) {
       el.lastUpdatedText.textContent = String(text).slice(0, 10);
     }
   }
 
+  function recordSyncMeta(csvText) {
+    const fp = hashContent(csvText);
+    let prev = null;
+    try {
+      prev = JSON.parse(localStorage.getItem(SYNC_META_KEY) || "null");
+    } catch {
+      prev = null;
+    }
+    const syncedAt = prev && prev.hash === fp && prev.syncedAt ? prev.syncedAt : todayIso();
+    try {
+      localStorage.setItem(SYNC_META_KEY, JSON.stringify({ hash: fp, syncedAt }));
+    } catch {
+      // 忽略瀏覽器儲存空間上限例外
+    }
+    return { nhi_synced_at: syncedAt };
+  }
+
+  /**
+   * 4 層自動降級備援載入：
+   * 1. Google Sheets 唯讀 CSV（若有設定）
+   * 2. localStorage 離線快取（若線上抓取失敗）
+   * 3. 本地 output/formulary_nhi.json
+   * 4. 內嵌備援 output/formulary_nhi_data.js
+   */
   async function loadData() {
+    const sheetsUrl = (CFG.GOOGLE_SHEETS_CSV_URL || "").trim();
     const localUrl = (CFG.LOCAL_JSON_URL || "output/formulary_nhi.json").trim();
     const timeoutMs = Number(CFG.FETCH_TIMEOUT_MS) || 6000;
+
+    if (sheetsUrl && isSafeHttpUrl(sheetsUrl)) {
+      try {
+        const resp = await fetchWithTimeout(sheetsUrl, timeoutMs);
+        const csvText = await resp.text();
+        const parsed = parseCsv(csvText);
+        if (parsed.length > 0) {
+          allDrugs = parsed;
+          const syncMeta = recordSyncMeta(csvText);
+          try {
+            localStorage.setItem(CACHE_KEY, JSON.stringify({ meta: syncMeta, items: parsed }));
+          } catch {
+            // 忽略瀏覽器儲存空間上限例外
+          }
+          updateLastUpdatedDisplay(syncMeta);
+          onDataReady();
+          return;
+        }
+      } catch {
+        // 線上抓取失敗，繼續嘗試 localStorage 快取
+      }
+
+      try {
+        const cached = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
+        if (cached && Array.isArray(cached.items) && cached.items.length > 0) {
+          allDrugs = cached.items.map(normalizeItem);
+          updateLastUpdatedDisplay(cached.meta);
+          onDataReady();
+          return;
+        }
+      } catch {
+        // 忽略壞掉的快取，繼續讀取本地檔
+      }
+    }
 
     try {
       const resp = await fetchWithTimeout(localUrl, timeoutMs);
@@ -133,7 +271,7 @@
         onDataReady();
         return;
       }
-      el.resultCount.textContent = "無法載入處方集健保版資料，請確認 output/formulary_nhi.json 或 output/formulary_nhi_data.js。";
+      el.resultCount.textContent = "無法載入處方集資料，請確認 Google Sheets CSV 網址或本地資料檔是否完整。";
     }
   }
 
