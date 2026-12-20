@@ -15,6 +15,7 @@
 - `scripts/enrich_nhi.py`：健保署開放資料（`A21030000I-E41001-001`／`INAE3000S01`）比對融合腳本。
 - `output/formulary.json`、`output/formulary.csv`：上游處方集解析中繼檔（供 `enrich_nhi.py` 讀取）。
 - `output/formulary_nhi.json`、`output/formulary_nhi.csv`、`output/formulary_nhi_data.js`：處方集健保版資料（含中文名、健保價、健保碼與給付規定章節連結）。
+- `output/衛生福利部嘉義醫院處方集_資料維護與修改流程SOP.pptx`：藥劑科工作人員資料維護與修改流程可編輯簡報（10 頁，含講稿備忘錄；僅留存本機雲端硬碟，排除於公開 GitHub 外）。
 - `AGENTS.md`、`ANTIGRAVITY.md`、`handoff.md`、`rdq/`：專案規範、工作區入口、交接進度與已確認之 RDQ 規格卡。
 
 ## 開發歷史／Changelog
@@ -43,3 +44,9 @@
   - 升級 [`scripts/parse_formulary.py`](scripts/parse_formulary.py)（支援 `--source`）與 [`scripts/enrich_nhi.py`](scripts/enrich_nhi.py)（支援 `--excel-nhi-map`，優先採用 `1151220清洗更正版` 核定健保碼，並內建 C 肝專案碼 `HCVDAA` 對應與國健署補助戒菸藥標記），重新產出 `output/formulary_nhi.*`（有健保價 **606 筆**、含給付規定 **296 筆**、其中 579 筆直連核定健保碼）。
   - 於 [`js/app_nhi.js`](js/app_nhi.js) 與 [`js/config_nhi.js`](js/config_nhi.js) 補上 **Google Sheets 唯讀 CSV 即時同步 ＋ 4 層自動降級離線備援**（`localStorage` 快取／本地 JSON／內嵌 JS）。
   - 拍板採 **GitHub Pages** 部署（`https://juliahml-ux.github.io/chiayi-hospital-formulary-app/`，免 Cloudflare、零平台徽章），已同步更新 `PUBLIC_URL`。
+- **2026-12-20（正式上線定版、舊站下架與維護 SOP 簡報完成）**：
+  - 補齊 6 筆臨購現行有效健保碼並定案 **684 筆**資料（有健保價 612 筆、含給付規定 297 筆、其中 585 筆直連核定健保碼，0 筆查無）。
+  - 正式啟用 **GitHub Pages**（`https://juliahml-ux.github.io/chiayi-hospital-formulary-app/`）與 **Google Sheets 唯讀 CSV 即時同步**，並鎖定編輯權限（設為「限制」且關閉編輯者變更權限／分享）。
+  - 統一頁首與 QR Code 視窗標題為「衛生福利部嘉義醫院處方集（MOHW Chiayi Hospital Formulary）」，並精修三行式頁尾聯絡分機（上班時間分機 2052、2056；非上班時間 2322）。
+  - 永久刪除舊版 Netlify 專案（實測 `https://chiayi-formulary.netlify.app/` 回傳 HTTP 404，正式版 GitHub Pages HTTP 200）。
+  - 製作可編輯工作人員簡報 [`output/衛生福利部嘉義醫院處方集_資料維護與修改流程SOP.pptx`](output/衛生福利部嘉義醫院處方集_資料維護與修改流程SOP.pptx)（10 頁 16:9，含逐頁講稿備忘錄；僅留存本機雲端硬碟，排除於公開 GitHub 外）。

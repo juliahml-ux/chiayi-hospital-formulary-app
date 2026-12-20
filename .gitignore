@@ -12,6 +12,9 @@ desktop.ini
 115年院內藥品總品項表(11504會後更新).xlsx
 聯購價格11511.xlsx
 
+# Internal staff SOP decks (local only, excluded from public GitHub)
+output/衛生福利部嘉義醫院處方集_資料維護與修改流程SOP.pptx
+
 # Environment & Secrets
 .env
 .env.*

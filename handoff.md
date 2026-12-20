@@ -1,8 +1,8 @@
 # handoff.md — 專案進度與交接狀態
 
 > **最後更新**：2026-12-20  
-> **目前階段**：Phase 6 — GitHub Pages 正式上線 ＋ Google Sheets 後台即時同步啟用（684 筆）  
-> **Git Push 狀態**：本次已推送至 `main`（GitHub Pages 自動部署中）
+> **目前階段**：Phase 6 — 正式上線定版（GitHub Pages ＋ Google Sheets 同步 ＋ 舊 Netlify 下架 ＋ 維護 SOP 簡報完成）  
+> **Git Push 狀態**：已推送至 `origin/main`（僅含 `.gitignore`、`README.md`、`handoff.md`；內部 `SOP.pptx` 留存本機，未公開）
 
 ## 已完成項目
 - [x] 掃描工作區現況，確認原始資料檔 `1150504衛生福利部嘉義醫院處方集.docx`（排除於 Git 外）。
@@ -38,12 +38,18 @@
 - [x] **GitHub Pages 正式上線 ＋ Google Sheets 唯讀 CSV 即時同步啟用（2026-12-20）**：
   - 正式網址：`https://juliahml-ux.github.io/chiayi-hospital-formulary-app/`（已改為 Public 並開啟 GitHub Pages）。
   - 葉藥師已將最新 684 筆 `output/formulary_nhi.csv`（30 欄）匯入原 Google Sheets（ID: `1EubEE4uSMh4l6yr8hIFvQh2PEnlX8gvjETmUz_iurLc`），已於 `js/config_nhi.js` 串接唯讀發佈 CSV 連結。
+- [x] **正式上線定版、舊站下架與維護 SOP 簡報（2026-12-20）**：
+  - 統一網頁與 QR Code 視窗名稱為「衛生福利部嘉義醫院處方集 / MOHW Chiayi Hospital Formulary」，並精修頁尾三行式聯絡分機（上班 2052、2056／非上班 2322）。
+  - 完成 Google Sheets 共用權限鎖定（「限制」存取＋取消勾選「允許編輯者變更權限及分享檔案」）。
+  - 永久刪除舊 Netlify 專案，實測確認 `https://chiayi-formulary.netlify.app/` 回傳 HTTP 404、`https://juliahml-ux.github.io/chiayi-hospital-formulary-app/` 回傳 HTTP 200。
+  - 製作藥劑科人員可編輯訓練簡報 [`output/衛生福利部嘉義醫院處方集_資料維護與修改流程SOP.pptx`](output/衛生福利部嘉義醫院處方集_資料維護與修改流程SOP.pptx)（10 頁 16:9，含完整講稿備忘錄；僅留存本機雲端硬碟，已加入 `.gitignore` 排除於公開 GitHub 外）。
 
 ## 接續待辦
 1. **後續分批修補**：需要時再檢視 `output/1151220待補與待刪品項核對表.xlsx` 中扣除 22 組後剩餘之待補與待刪品項，直接於 Google Sheets 維護或透過腳本批次更新。
 
 ## 後續日常維護方式
 1. **日常單筆微調**：直接登入 Google 帳號編輯 [Google Sheets](https://docs.google.com/spreadsheets/d/1EubEE4uSMh4l6yr8hIFvQh2PEnlX8gvjETmUz_iurLc/edit)，院內處方集網頁開啟即會自動同步最新資料與更新日。
-2. **健保價／給付規定定期更新**：執行 `python scripts/enrich_nhi.py` 自動下載最新健保署開放資料並重新產出 `output/formulary_nhi.*`，再重新部署 Netlify。
-3. **大改版（換新版 `.docx`）**：執行 `python scripts/parse_formulary.py` 後，再執行 `python scripts/enrich_nhi.py`，將新版 `output/formulary.csv` 匯入 Google Sheets 並重新部署 Netlify。
+2. **健保價／給付規定定期更新**：執行 `python scripts/enrich_nhi.py` 自動下載最新健保署開放資料並重新產出 `output/formulary_nhi.*`，再將新版 `output/formulary_nhi.csv` 匯入 Google Sheets 並推送至 GitHub（GitHub Pages 自動部署）。
+3. **大改版（換新版 `.docx`）**：執行 `python scripts/parse_formulary.py` 後，再執行 `python scripts/enrich_nhi.py`，將新版 `output/formulary_nhi.csv` 匯入 Google Sheets 並推送至 GitHub（GitHub Pages 自動部署）。
 4. **高警訊／狹窄治療篩選**：待於 Google Sheets 標記 `high_alert` / `nti` 欄位後，移除 `index.html` 中對應按鈕的 `hidden` 即可開放使用。
+5. **操作教學簡報**：完整操作圖文流程與風險防呆詳見 [`output/衛生福利部嘉義醫院處方集_資料維護與修改流程SOP.pptx`](output/衛生福利部嘉義醫院處方集_資料維護與修改流程SOP.pptx)（僅留存本機雲端硬碟，已加入 `.gitignore` 排除於公開 GitHub 外）。
