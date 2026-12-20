@@ -8,7 +8,7 @@
  * 4. 留空時，系統會自動讀取本地 output/formulary_nhi.json / output/formulary_nhi_data.js。
  */
 window.FORMULARY_NHI_CONFIG = {
-  GOOGLE_SHEETS_CSV_URL: "",
+  GOOGLE_SHEETS_CSV_URL: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSBOT1yHtBHI1quIw4oIsSP2iUlgRhW7pGHoCd1Ccfl1xjqlSPtrp9CcB1eyVlk7PJeHdPlWBzDYhEU/pub?gid=0&single=true&output=csv",
   LOCAL_JSON_URL: "output/formulary_nhi.json",
   NHI_PORTAL_URL: "https://info.nhi.gov.tw/INAE3000/INAE3000S01",
   PUBLIC_URL: "https://juliahml-ux.github.io/chiayi-hospital-formulary-app/",

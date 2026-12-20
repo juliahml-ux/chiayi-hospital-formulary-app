@@ -1,8 +1,8 @@
 # handoff.md — 專案進度與交接狀態
 
 > **最後更新**：2026-12-20  
-> **目前階段**：Phase 5 — 684 筆清洗定案資料與 Google Sheets 同步架構就緒，待開啟 GitHub Pages 與貼入 Google Sheets CSV 網址  
-> **Git Push 狀態**：本次已推送至 `main`
+> **目前階段**：Phase 6 — GitHub Pages 正式上線 ＋ Google Sheets 後台即時同步啟用（684 筆）  
+> **Git Push 狀態**：本次已推送至 `main`（GitHub Pages 自動部署中）
 
 ## 已完成項目
 - [x] 掃描工作區現況，確認原始資料檔 `1150504衛生福利部嘉義醫院處方集.docx`（排除於 Git 外）。
@@ -35,11 +35,12 @@
   - 升級 `scripts/parse_formulary.py`（`--source`）與 `scripts/enrich_nhi.py`（`--excel-nhi-map`），重新產出 684 筆 `output/formulary.*` 與 `output/formulary_nhi.*`（有健保價 **612 筆**、付價 0 元 4 筆、國健署補助 2 筆、查無／自費 66 筆、含給付規定 **297 筆**；其中 **585 筆**直連 Excel 核定健保碼，0 筆查無）。
   - 於 `js/app_nhi.js` 與 `js/config_nhi.js` 補齊 **Google Sheets 唯讀 CSV 即時同步 ＋ 4 層自動降級備援**，`PUBLIC_URL` 改為 `https://juliahml-ux.github.io/chiayi-hospital-formulary-app/`。
   - 已通過瀏覽器實測（684 筆、A→Z、ATC 1→14、`Actrapid` 0 筆、`ATOO47`/`IRBO02`/`XOLI01`/`N-FI02`/`EPCO00`/`XYLI01` 全數正確、零 Console 錯誤）。
+- [x] **GitHub Pages 正式上線 ＋ Google Sheets 唯讀 CSV 即時同步啟用（2026-12-20）**：
+  - 正式網址：`https://juliahml-ux.github.io/chiayi-hospital-formulary-app/`（已改為 Public 並開啟 GitHub Pages）。
+  - 葉藥師已將最新 684 筆 `output/formulary_nhi.csv`（30 欄）匯入原 Google Sheets（ID: `1EubEE4uSMh4l6yr8hIFvQh2PEnlX8gvjETmUz_iurLc`），已於 `js/config_nhi.js` 串接唯讀發佈 CSV 連結。
 
 ## 接續待辦
-1. **開啟 GitHub Pages**：至 GitHub 儲存庫 `Settings → Danger Zone` 改為 Public，再到 `Settings → Pages` 選 `main` / `/ (root)` 啟用（網址：`https://juliahml-ux.github.io/chiayi-hospital-formulary-app/`）。
-2. **匯入 Google Sheets**：將最新 `output/formulary_nhi.csv` 匯入藥劑科專用 Google Sheets，發佈唯讀 CSV 網址貼入 `js/config_nhi.js` 之 `GOOGLE_SHEETS_CSV_URL`。
-3. **後續分批修補**：再繼續檢視 `output/1151220待補與待刪品項核對表.xlsx` 中扣除 22 組後剩餘之待補與待刪品項。
+1. **後續分批修補**：需要時再檢視 `output/1151220待補與待刪品項核對表.xlsx` 中扣除 22 組後剩餘之待補與待刪品項，直接於 Google Sheets 維護或透過腳本批次更新。
 
 ## 後續日常維護方式
 1. **日常單筆微調**：直接登入 Google 帳號編輯 [Google Sheets](https://docs.google.com/spreadsheets/d/1EubEE4uSMh4l6yr8hIFvQh2PEnlX8gvjETmUz_iurLc/edit)，院內處方集網頁開啟即會自動同步最新資料與更新日。
