@@ -10,12 +10,10 @@
 - **一鍵轉檔腳本**：執行 `python scripts/parse_formulary.py` 即可由新版 `.docx` 重新產出 `output/formulary.json` 與 `output/formulary.csv`（688 筆品項）。
 
 ## 目錄結構
-- `index.html`、`css/style.css`、`js/config.js`、`js/app.js`：院內處方集 RWD 網頁應用程式。
-- `nhi.html`、`css/nhi.css`、`js/config_nhi.js`、`js/app_nhi.js`：獨立之**處方集健保版** RWD 網頁（不覆蓋原版資料）。
-- `css/edition-switch.css`：院內版／健保版共用頁首置中與雙版本切換列樣式。
+- `index.html`、`css/style.css`、`css/nhi.css`、`js/config_nhi.js`、`js/app_nhi.js`：衛生福利部嘉義醫院處方集（健保版）RWD 網頁應用程式（單一首頁）。
 - `scripts/parse_formulary.py`：處方集 `.docx` 轉檔腳本。
 - `scripts/enrich_nhi.py`：健保署開放資料（`A21030000I-E41001-001`／`INAE3000S01`）比對融合腳本。
-- `output/formulary.json`、`output/formulary.csv`、`output/formulary_data.js`：原版處方集資料。
+- `output/formulary.json`、`output/formulary.csv`：上游處方集解析中繼檔（供 `enrich_nhi.py` 讀取）。
 - `output/formulary_nhi.json`、`output/formulary_nhi.csv`、`output/formulary_nhi_data.js`：處方集健保版資料（含中文名、健保價、健保碼與給付規定章節連結）。
 - `AGENTS.md`、`ANTIGRAVITY.md`、`handoff.md`、`rdq/`：專案規範、工作區入口、交接進度與已確認之 RDQ 規格卡。
 
@@ -34,3 +32,9 @@
 - **2026-12-17（11504 會後總品項表資料分析與清洗核對）**：
   - 完成新版 [`1150504衛生福利部嘉義醫院處方集.docx`] 體檢（偵測 9 筆勘誤更新與 `Engerix-B` 等檢查項），並以 `115年院內藥品總品項表(11504會後更新).xlsx` 為基準完成交叉比對。
   - 產出差異分析報告 [`output/diff_report_11504_vs_docx.md`](output/diff_report_11504_vs_docx.md) 與供藥師填寫確認之 [`output/11504資料清洗核對表.xlsx`](output/11504資料清洗核對表.xlsx)（包含 12 筆 `B-` 臨購代碼待補、33 組疑似換碼、595 筆共同代碼之健保碼比對 155 筆差異明細），並記錄 `Tecentriq`、`Sulfin` 已確認停用刪除（尚未改寫正式處方集資料）。
+- **2026-12-20（收斂單一健保版首頁、介面排序優化與寫入聯購核對結果）**：
+  - 移除舊院內版前端（`js/app.js`、`js/config.js`、`output/formulary_data.js`、`css/edition-switch.css`、`nhi.html`），將「處方集健保版」升格為唯一首頁 [`index.html`](index.html)，並移除頁首標題旁「健保版」藍底框框。
+  - 藥品列表改依商品名 **A → Z** 自然順序排序；「全部藥理大類 (ATC)」下拉選單修正為 **1 → 14** 順序排列。
+  - 搜尋框精簡為僅搜尋 **商品名、中文名、學名、院內碼、健保碼**（保留 ATC 下拉選單與「有給付規定」篩選按鈕）。
+  - 將 `聯購價格11511.xlsx` 比對結果寫入 [`output/11504資料清洗核對表.xlsx`](output/11504資料清洗核對表.xlsx) 第 3 工作表第 16～18 欄（135 筆同 Excel 碼、1 筆同商品名碼、1 筆手填聯購碼、1 筆聯購無健保碼、17 筆查無院內碼；工作表 0、1、2 原填資料完整保留）。
+  - 準備改用 **Cloudflare Pages**（連結私有 GitHub 自動部署，無平台浮動徽章），已將 `js/config_nhi.js` 之 `PUBLIC_URL` 更新為 `https://chiayi-formulary.pages.dev/`。

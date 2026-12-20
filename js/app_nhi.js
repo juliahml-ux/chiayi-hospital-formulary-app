@@ -141,6 +141,8 @@
     const current = el.groupSelect.value;
     const groups = Array.from(
       new Set(allDrugs.map((d) => d.atc_group_1).filter(Boolean))
+    ).sort((a, b) =>
+      a.localeCompare(b, "en", { numeric: true, sensitivity: "base" })
     );
     el.groupSelect.innerHTML = '<option value="">全部藥理大類 (ATC)</option>';
     groups.forEach((g) => {
@@ -153,26 +155,15 @@
   }
 
   function onDataReady() {
+    allDrugs.sort((a, b) =>
+      a.brand_name.localeCompare(b.brand_name, "en", { sensitivity: "base", numeric: true })
+    );
     populateGroupSelect();
     applyFilters(true);
   }
 
   function buildSearchHaystack(d) {
-    return [
-      d.brand_name,
-      d.chinese_name,
-      d.rx,
-      d.code,
-      d.atc_code,
-      d.nhi_code,
-      d.nhi_en_name,
-      d.nhi_rule_section,
-      d.nhi_manufacturer,
-      d.indication,
-      d.atc_group_1,
-      d.atc_group_2,
-      d.sub_group,
-    ]
+    return [d.brand_name, d.chinese_name, d.rx, d.code, d.nhi_code]
       .join(" ")
       .toLowerCase();
   }
