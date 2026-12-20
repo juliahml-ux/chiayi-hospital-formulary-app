@@ -162,3 +162,23 @@ a.badge-nhi-rule-link:hover {
 [data-theme="dark"] .nhi-price-highlight {
   color: #4ade80;
 }
+
+/* 頁尾縮小字體並放寬行寬，避免不自然斷句跨行 */
+.app-footer {
+  font-size: 0.78rem;
+  line-height: 1.65;
+  padding: 1.1rem 1rem 1.5rem;
+}
+
+.app-footer p {
+  max-width: 1120px;
+  margin: 0.2rem auto;
+  text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+  .app-footer {
+    font-size: 0.72rem;
+    padding: 0.9rem 0.75rem 1.25rem;
+  }
+}
